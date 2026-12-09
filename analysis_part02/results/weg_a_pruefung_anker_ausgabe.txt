@@ -1,0 +1,7 @@
+                 laeufe  batches  reihenfolge_verletzt  nfail  fail_write  rc_ungleich  add_minus_root_min  add_minus_root_med  add_minus_root_max
+format  messung                                                                                                                                   
+delta   mit          36    60198                     0      0           0            0                 4.0                 4.0                 6.0
+        ohne         12    30531                     0      0           0            0                 4.0                 5.0                 6.0
+iceberg mit          36    60198                     0      0           0            0                 3.0                 4.0                 5.0
+        ohne         12    30531                     0      0           0            0                 3.0                 5.0                 7.0
+gesamt: Laeufe 96, Micro-Batches 181458, Reihenfolge verletzt 0, Tasks fehlgeschlagen 0
