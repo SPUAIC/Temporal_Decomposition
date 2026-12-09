@@ -1,0 +1,8 @@
+format=Apache Iceberg
+consumer=consumers/run_spark_consumer_iceberg.py
+collector=lib/lakehouse_metrics_collector_iceberg.py
+iceberg_version=1.4.2
+spark_version=3.5.0
+source_root=/home/ubuntu/work/spark
+exported_at_utc=20261122T111751Z
+source_files_were_not_modified=true

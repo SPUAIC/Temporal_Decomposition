@@ -1,0 +1,99 @@
+{
+  "env": {
+    "kafka": {
+      "bootstrap_servers": "172.16.31.206:9092,172.16.30.106:9092,172.16.30.45:9092"
+    },
+    "spark": {
+      "master": "spark://master:7077",
+      "timezone": "UTC",
+      "hive_metastore_connection_url": "jdbc:derby:;databaseName=/home/ubuntu/work/spark/metastore_db;create=true"
+    },
+    "iceberg": {
+      "catalog": "iceberg",
+      "warehouse": "hdfs://master:9000/iceberg_warehouse",
+      "version": "1.4.2",
+      "spark_runtime": "3.5_2.12",
+      "runtime_package": "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.4.2"
+    },
+    "delta": {
+      "catalog": "spark_catalog",
+      "warehouse": "hdfs://master:9000/delta_warehouse",
+      "version": "3.2.0",
+      "scala_binary_version": "2.12",
+      "runtime_package": "io.delta:delta-spark_2.12:3.2.0"
+    },
+    "hdfs": {
+      "namenode_uri": "hdfs://master:9000"
+    }
+  },
+  "patterns": {
+    "checkpoint_path": "hdfs://master:9000/tmp/kafka_ckpt/{dataset}/sf{scale_factor}/{table}",
+    "run_id": "{scenario}_{variant}_r{rep}_{table_name}_sf{scale_factor}_mopt{maxOffsetsPerTrigger}_{nowUtc}",
+    "sink_table": "iceberg.LAKEHOUSE_{dataset_upper}_SF{scale_factor}.{table}_bronze",
+    "delta_sink_path": "hdfs://master:9000/delta_warehouse/{dataset}/sf{scale_factor}/{table}_bronze",
+    "delta_sink_table": "LAKEHOUSE_{dataset_upper}_SF{scale_factor}.{table}_bronze",
+    "topic": "{table}"
+  },
+  "run": {
+    "cleanup_checkpoint": true,
+    "cleanup_metrics_for_run": false,
+    "cleanup_sink_table": true,
+    "dataset": "tpcds",
+    "rep": "03",
+    "scale_factor": 50,
+    "scenario": "B03_01",
+    "variant": "iceberg142"
+  },
+  "defaults": {
+    "topics": {
+      "partitions": 12,
+      "replication_factor": 3,
+      "topic_options": {
+        "min.insync.replicas": 2,
+        "segment.ms": 3600000,
+        "compression.type": "zstd",
+        "cleanup.policy": "delete",
+        "retention.ms": 1209600000,
+        "delete.retention.ms": 86400000,
+        "min.cleanable.dirty.ratio": 0.5
+      }
+    },
+    "producer": {
+      "logical_batch_size": 1000,
+      "throttle_ms": 0,
+      "kafka_props": {
+        "compression.type": "zstd",
+        "linger.ms": 10,
+        "batch.size": 262144,
+        "buffer.memory": 268435456,
+        "acks": "all",
+        "enable.idempotence": true,
+        "retries": 2147483647,
+        "max.in.flight.requests.per.connection": 5,
+        "delivery.timeout.ms": 600000,
+        "request.timeout.ms": 60000,
+        "retry.backoff.ms": 100
+      }
+    },
+    "consumer": {
+      "startingOffsets": "earliest",
+      "includeHeaders": true,
+      "triggerInterval": "0 seconds",
+      "maxOffsetsPerTrigger": 2560000,
+      "metrics_table": "iceberg.LAKEHOUSE_TPCDS.metrics_ingestion",
+      "delta_metrics_table": "LAKEHOUSE_TPCDS.metrics_ingestion"
+    }
+  },
+  "workloads": [
+    {
+      "avg_record_size_bytes": 0,
+      "input_file": "hdfs://master:9000/data/tpcds/sf{scale_factor}/{table}_parts",
+      "producer_instances": 1,
+      "table_name": "store_sales",
+      "overrides": {
+        "topic": {}
+      }
+    }
+  ],
+  "tables_config_path": "/home/ubuntu/work/spark/config/tpcds_table_config.json"
+}

@@ -1,0 +1,6 @@
+/usr/local/spark/bin/spark-submit \
+  --master spark://master:7077 \
+  --driver-memory 8g \
+  --executor-memory 8g \
+  --packages io.delta:delta-spark_2.12:3.2.0,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 \
+  consumers/run_spark_consumer_delta.py
