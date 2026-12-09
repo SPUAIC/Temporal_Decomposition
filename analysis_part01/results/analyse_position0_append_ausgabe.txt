@@ -1,0 +1,4 @@
+B10_01_delta320_nometrics_r01_store_sales_sf5 | Pos. 9: 1165 + 398 * c | Pos. 0: 46.5 ms
+B10_01_delta320_nometrics_r02_store_sales_sf5 | Pos. 9: 1149 + 394 * c | Pos. 0: 51.0 ms
+B10_01_delta320_nometrics_r03_store_sales_sf5 | Pos. 9: 1179 + 388 * c | Pos. 0: 47.0 ms
+Median der drei Laeufe: Position 9 1165 ms + 394 ms je 1.000 Commits | Position 0 47.0 ms (Laeufe 46.5 bis 51.0)

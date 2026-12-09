@@ -1,0 +1,70 @@
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 01 no metrics
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 02 no metrics
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 03 no metrics
+Delta-Laeufe mit Driver-Log: {('mit', 50, 160000): 2, ('ohne', 50, 160000): 3, ('ohne', 50, 640000): 3, ('ohne', 50, 2560000): 3, ('ohne', 500, 160000): 3} | Micro-Batches 32329
+
+=== 1 Zuordnung: Anteil der Micro-Batches mit genau einer Snapshot-Berechnung vor dem Write; nach dem Commit an Position 9 und an den uebrigen Positionen; Jobdauer laut Driver-Log minus Jobdauer laut Event Log (ms)
+messung  sf    mopt  rep    n  mit_log  ein_snapshot_vor  snapshot_nach_pos9  snapshot_nach_sonst  diff_eventlog_median  diff_eventlog_p95  anteil_preWrite  r_je_batch
+    mit  50  160000    2  899      1.0               1.0                 1.0                  0.0                 0.941              1.769            0.517       0.923
+    mit  50  160000    3  899      1.0               1.0                 1.0                  0.0                 0.892              1.696            0.532       0.991
+   ohne  50  160000    1  899      1.0               1.0                 1.0                  0.0                 1.132              2.035            0.539       0.992
+   ohne  50  160000    2  899      1.0               1.0                 1.0                  0.0                 1.123              1.980            0.532       0.836
+   ohne  50  160000    3  899      1.0               1.0                 1.0                  0.0                 1.166              2.152            0.537       0.851
+   ohne  50  640000    1  224      1.0               1.0                 1.0                  0.0                 1.450              2.595            0.493       0.895
+   ohne  50  640000    2  224      1.0               1.0                 1.0                  0.0                 1.389              2.677            0.499       0.899
+   ohne  50  640000    3  224      1.0               1.0                 1.0                  0.0                 1.389              2.389            0.502       0.875
+   ohne  50 2560000    1   55      1.0               1.0                 1.0                  0.0                 1.957              2.964            0.473       0.973
+   ohne  50 2560000    2   55      1.0               1.0                 1.0                  0.0                 2.057              3.564            0.485       0.968
+   ohne  50 2560000    3   55      1.0               1.0                 1.0                  0.0                 1.901              2.893            0.480       0.938
+   ohne 500  160000    1 8999      1.0               1.0                 1.0                  0.0                 0.833              1.638            0.689       0.996
+   ohne 500  160000    2 8999      1.0               1.0                 1.0                  0.0                 0.817              1.581            0.697       0.995
+   ohne 500  160000    3 8999      1.0               1.0                 1.0                  0.0                 0.856              1.626            0.697       0.995
+
+=== 2 Checkpoint-Datei, die die Snapshot-Berechnung liest: Bytes je Commit (Gerade ueber alle Beobachtungen), erste und letzte Groesse (KiB); JSON-Commits je Berechnung
+messung  sf    mopt  rep  cp_n  cp_bytes_je_commit  cp_achse  cp_r2  cp_erste_kib  cp_letzte_kib  cp_letzter_batch  json_n_max  json_bytes_je_datei  laden_checkpoint_abstand_max
+    mit  50  160000    2    89             2624.11  20438.58    1.0         50.53        2310.47               890         NaN                  NaN                           9.0
+    mit  50  160000    3    89             2623.01  21047.71    1.0         50.55        2311.34               890         NaN                  NaN                           9.0
+   ohne  50  160000    1    89             2622.14  22864.36    1.0         50.53        2311.26               890         NaN                  NaN                          10.0
+   ohne  50  160000    2    89             2622.41  20525.28    1.0         50.66        2309.74               890         NaN                  NaN                          10.0
+   ohne  50  160000    3    89             2622.47  20381.40    1.0         50.44        2310.33               890         NaN                  NaN                          10.0
+   ohne  50  640000    1    22             2472.80  25514.52    1.0         49.96         558.42               220         NaN                  NaN                          10.0
+   ohne  50  640000    2    22             2471.93  25501.60    1.0         49.99         558.16               220         NaN                  NaN                          10.0
+   ohne  50  640000    3    22             2473.40  25586.90    1.0         49.95         559.21               220         NaN                  NaN                          10.0
+   ohne  50 2560000    1     5             2318.90  27025.20    1.0         49.15         139.76                50         NaN                  NaN                          10.0
+   ohne  50 2560000    2     5             2322.74  26964.80    1.0         49.13         139.88                50         NaN                  NaN                          10.0
+   ohne  50 2560000    3     5             2320.74  26925.00    1.0         49.19         139.87                50         NaN                  NaN                          10.0
+   ohne 500  160000    1   899             2665.78  26360.99    1.0         50.63       23561.07              8990         NaN                  NaN                          10.0
+   ohne 500  160000    2   899             2666.93  24886.29    1.0         50.48       23569.23              8990         NaN                  NaN                          10.0
+   ohne 500  160000    3   899             2665.60  26421.74    1.0         50.72       23560.56              8990         NaN                  NaN                          10.0
+    Bytes je Commit nach Zelle (Median):
+messung  sf   mopt   
+mit      50   160000     2623.6
+ohne     50   160000     2622.4
+              640000     2472.8
+              2560000    2320.7
+         500  160000     2665.8
+
+=== 3 Steigung ms je 1000 Commits, Positionen 1-8: Snapshot-Job (Driver-Log) und Zeit vor dem Write; erste und letzte Klasse; Position 9: Snapshot-Job nach dem Commit
+messung  sf    mopt  rep  commits  snap_b  pre_b  snap_r2  snap_erste  snap_letzte  pre_erste  pre_letzte  nach_b  nach_erste  nach_letzte  post9_b
+    mit  50  160000    2      899   185.5  216.0      1.0       367.3        511.5      801.5       953.0   229.8       339.8        576.5    480.3
+    mit  50  160000    3      899   174.2  145.7      1.0       379.7        507.3      825.0       913.5   166.1       335.5        475.3    261.8
+   ohne  50  160000    1      899   110.6   90.9      0.9       400.6        487.3      813.5       871.5    23.5       370.9        462.5  -2205.0
+   ohne  50  160000    2      899   136.3  115.3      1.0       380.7        484.4      771.0       846.0   156.0       354.5        477.6    330.8
+   ohne  50  160000    3      899   154.3  140.2      1.0       378.1        497.1      768.0       866.0   132.4       367.9        467.3    364.3
+   ohne  50  640000    1      224    59.4 -225.0      0.2       371.9        375.2      833.0       735.0   226.8       362.5        377.0  -1350.5
+   ohne  50  640000    2      224    81.5  -82.2      0.1       431.8        391.9      807.5       774.0   231.3       292.8        365.0   -892.1
+   ohne  50  640000    3      224   -10.6  -50.0      0.0       398.6        388.8      775.5       807.0   246.3       322.9        398.4  -1741.4
+   ohne  50 2560000    1       55  -324.8 -572.9      0.1       379.4        377.9      824.0       795.0     NaN         NaN          NaN      NaN
+   ohne  50 2560000    2       55  -127.5 -462.9      0.0       387.8        384.8      801.0       772.0     NaN         NaN          NaN      NaN
+   ohne  50 2560000    3       55  -808.6 -834.3      0.9       395.2        349.9      802.5       748.0     NaN         NaN          NaN      NaN
+   ohne 500  160000    1     8999   131.2  143.4      1.0       382.0       1543.8      775.5      2022.5   133.1       365.8       1519.6    396.0
+   ohne 500  160000    2     8999   130.6  143.3      1.0       369.0       1518.1      759.0      1965.0   130.4       356.3       1534.7    395.8
+   ohne 500  160000    3     8999   128.2  140.2      1.0       383.4       1507.7      769.5      1988.0   129.5       375.1       1522.7    385.1
+    Zellen (Median der Laeufe):
+                     snap_b   pre_b  snap_erste  snap_letzte  nach_b  cp_bytes_je_commit  anteil_preWrite  laeufe  anteil_wachstum
+messung sf  mopt                                                                                                                  
+mit     50  160000   179.84  180.83      373.52       509.38  197.92             2623.56             0.52       2             0.99
+ohne    50  160000   136.31  115.33      380.68       487.35  132.38             2622.41             0.54       3             1.18
+            640000    59.39  -82.16      398.64       388.79  231.25             2472.80             0.50       3            -0.72
+            2560000 -324.78 -572.86      387.84       377.88     NaN             2320.74             0.48       3             0.57
+        500 160000   130.58  143.26      381.98      1518.15  130.41             2665.78             0.70       3             0.91

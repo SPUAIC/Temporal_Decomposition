@@ -1,0 +1,49 @@
+=== Tabelle Aufbau des Appends (ms; Median ueber SF, in Klammern Spanne ueber SF)
+delta      160000 | append  2012 (1579-2602) | preWrite  1046 (860-1539) | physWrite   654 (457-808) | postWrite  217 (211-223) | Anteile % pre 53-60 phys 28-34 post 9-14 | Jobs im Append 3 | A_v 643 A_w 654 A_n 74 D_app 543 (518-593)
+delta      640000 | append  2652 (2506-2796) | preWrite   854 (787-999) | physWrite  1503 (1456-1515) | postWrite  232 (226-238) | Anteile % pre 31-35 phys 55-58 post 8-10 | Jobs im Append 3 | A_v 443 A_w 1504 A_n 77 D_app 558 (553-567)
+delta     2560000 | append  5210 (4999-6315) | preWrite   804 (754-840) | physWrite  4078 (3980-4822) | postWrite  248 (238-270) | Anteile % pre 14-16 phys 77-79 post 5-5 | Jobs im Append 3 | A_v 382 A_w 4078 A_n 83 D_app 580 (575-608)
+iceberg    160000 | append   555 (533-838) | preWrite    16 (15-16) | physWrite   350 (344-372) | postWrite  166 (152-204) | Anteile % pre 2-3 phys 62-69 post 27-35 | Jobs im Append 1 | A_v 0 A_w 351 A_n 0 D_app 182 (168-221)
+iceberg    640000 | append  1187 (1178-1494) | preWrite    16 (16-17) | physWrite  1003 (988-1325) | postWrite  164 (148-170) | Anteile % pre 1-1 phys 84-89 post 10-14 | Jobs im Append 1 | A_v 0 A_w 1003 A_n 0 D_app 181 (165-186)
+iceberg   2560000 | append  3583 (3559-3807) | preWrite    18 (16-19) | physWrite  3385 (3374-3630) | postWrite  168 (150-175) | Anteile % pre 0-1 phys 95-96 post 4-5 | Jobs im Append 1 | A_v 0 A_w 3386 A_n 0 D_app 185 (166-193)
+
+=== Tabelle Abhaengigkeit von der Zahl der Datensaetze (Anpassung ueber die 12 Zellen je Format: y = a + b * Datensaetze)
+     auswahl  format abschnitt  ms_160k  ms_640k  ms_2560k  verh_2560k_160k  achsenabschnitt_ms  steigung_us_je_datensatz    r2  anteil_fest_160k  anteil_fest_2560k
+alle Batches iceberg    append    555.0  1186.75    3583.0            6.456             438.694                     1.250 0.991             0.790              0.122
+alle Batches iceberg  preWrite     15.5    16.50      17.5            1.129              15.667                     0.001 0.476             1.011              0.895
+alle Batches iceberg physWrite    350.0  1002.75    3385.0            9.671             201.903                     1.271 0.993             0.577              0.060
+alle Batches iceberg postWrite    165.5   164.00     168.0            1.015             167.708                    -0.001 0.010             1.013              0.998
+alle Batches iceberg     d_A_v      0.0     0.00       0.0              NaN               0.000                     0.000   NaN               NaN                NaN
+alle Batches iceberg     d_A_w    351.0  1003.25    3386.5            9.648             202.903                     1.271 0.993             0.578              0.060
+alle Batches iceberg     d_A_n      0.0     0.00       0.0              NaN               0.000                     0.000   NaN               NaN                NaN
+alle Batches iceberg     D_app    181.5   181.25     185.0            1.019             184.146                    -0.001 0.007             1.015              0.995
+alle Batches   delta    append   2012.5  2652.00    5210.0            2.589            1787.716                     1.421 0.938             0.888              0.343
+alle Batches   delta  preWrite   1046.0   854.00     804.5            0.769            1051.791                    -0.107 0.277             1.006              1.307
+alle Batches   delta physWrite    653.5  1503.00    4077.5            6.239             469.321                     1.479 0.979             0.718              0.115
+alle Batches   delta postWrite    217.0   231.50     247.5            1.141             218.750                     0.013 0.680             1.008              0.884
+alle Batches   delta     d_A_v    643.0   443.00     382.0            0.594             642.270                    -0.111 0.325             0.999              1.681
+alle Batches   delta     d_A_w    654.5  1503.50    4078.0            6.231             470.300                     1.479 0.979             0.719              0.115
+alle Batches   delta     d_A_n     74.5    77.00      83.0            1.114              74.417                     0.004 0.626             0.999              0.897
+alle Batches   delta     D_app    543.0   558.50     580.0            1.068             548.167                     0.015 0.372             1.010              0.945
+Commits 1-55 iceberg    append    549.5  1207.00    3588.0            6.530             394.174                     1.267 0.996             0.717              0.110
+Commits 1-55 iceberg  preWrite     18.0    19.00      19.0            1.056              18.667                     0.000 0.017             1.037              0.982
+Commits 1-55 iceberg physWrite    367.5  1010.00    3390.5            9.226             208.674                     1.265 0.995             0.568              0.062
+Commits 1-55 iceberg postWrite    165.0   169.50     166.5            1.009             162.208                     0.002 0.033             0.983              0.974
+Commits 1-55 iceberg     d_A_v      0.0     0.00       0.0              NaN               0.000                     0.000   NaN               NaN                NaN
+Commits 1-55 iceberg     d_A_w    370.0  1010.50    3391.5            9.166             210.007                     1.265 0.995             0.568              0.062
+Commits 1-55 iceberg     d_A_n      0.0     0.00       0.0              NaN               0.000                     0.000   NaN               NaN                NaN
+Commits 1-55 iceberg     D_app    183.0   188.00     183.5            1.003             181.125                     0.001 0.015             0.990              0.987
+Commits 1-55   delta    append   1554.0  2492.00    5088.0            3.274            1360.676                     1.637 0.926             0.876              0.267
+Commits 1-55   delta  preWrite    766.5   756.50     767.5            1.001             758.458                     0.008 0.119             0.990              0.988
+Commits 1-55   delta physWrite    491.0  1457.50    4005.5            8.158             349.592                     1.527 0.975             0.712              0.087
+Commits 1-55   delta postWrite    240.0   250.00     256.5            1.069             229.917                     0.038 0.225             0.958              0.896
+Commits 1-55   delta     d_A_v    351.5   340.50     344.5            0.980             343.917                     0.004 0.041             0.978              0.998
+Commits 1-55   delta     d_A_w    493.0  1458.50    4008.0            8.130             350.675                     1.528 0.975             0.711              0.087
+Commits 1-55   delta     d_A_n     85.0    84.50      86.5            1.018              83.667                     0.002 0.311             0.984              0.967
+Commits 1-55   delta     D_app    574.0   591.50     604.5            1.053             572.250                     0.018 0.379             0.997              0.947
+
+Datensaetze je Batch (Median): {160000: 159995.0, 640000: 639994.0, 2560000: 2559994.0}
+Zeit je Datensatz, phys. Write, µs (Median ueber SF):
+mopt     160000   640000   2560000
+format                            
+delta       4.08     2.35     1.59
+iceberg     2.19     1.57     1.32

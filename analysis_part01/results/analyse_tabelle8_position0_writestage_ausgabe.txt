@@ -1,0 +1,43 @@
+=== 1 Tabelle 8: Median der Laufmediane (neu) gegen gepoolten Median (bisher); Rundung wie in der Tabelle (round, halbe auf gerade)
+  1-50       iceberg  Zellen 12 | neu  334 -  385 | bisher  350 -  382 | Spanne neu 15.1 %
+  1-50       delta    Zellen 12 | neu  264 -  326 | bisher  271 -  378 | Spanne neu 23.5 %
+  150-220    iceberg  Zellen 10 | neu  345 -  358 | bisher  344 -  358 | Spanne neu 3.8 %
+  150-220    delta    Zellen 10 | neu  254 -  281 | bisher  257 -  277 | Spanne neu 10.6 %
+  800-899    iceberg  Zellen  6 | neu  504 -  518 | bisher  500 -  518 | Spanne neu 2.6 %
+  800-899    delta    Zellen  6 | neu  313 -  346 | bisher  320 -  345 | Spanne neu 10.4 %
+  1700-1799  iceberg  Zellen  4 | neu  670 -  715 | bisher  676 -  710 | Spanne neu 6.8 %
+  1700-1799  delta    Zellen  4 | neu  402 -  444 | bisher  404 -  443 | Spanne neu 10.4 %
+  3400-3599  iceberg  Zellen  2 | neu 1050 - 1050 | bisher 1050 - 1052 | Spanne neu 0.1 %
+  3400-3599  delta    Zellen  2 | neu  592 -  602 | bisher  591 -  606 | Spanne neu 1.8 %
+  8500-8999  iceberg  Zellen  1 | neu 1806 - 1806 | bisher 1807 - 1807 | Spanne neu 0.0 %
+  8500-8999  delta    Zellen  1 | neu 1027 - 1027 | bisher 1017 - 1017 | Spanne neu 0.0 %
+  Delta 1-50 ohne SF 100/2,56M: 264 - 284 (7.6 %) | SF 100/2,56M: 326.0 (bisher 378.0)
+  SF 500/160k iceberg  Fenster 1-50: 371.0 (bisher 372.0) | 8500-8999: 1806.0 (bisher 1807.0)
+  SF 500/160k delta    Fenster 1-50: 282.5 (bisher 284.5) | 8500-8999: 1027.0 (bisher 1017.0)
+
+=== 2a Position 0, Delta mit interner Messung: Zellenmediane, Position 0 minus Positionen 1-8 (ms)
+   mopt  sf  preWrite  postWrite  append
+ 160000  50     137.0       19.0   153.0
+ 160000 100     148.0       19.0   124.0
+ 160000 200     133.0       22.0   161.0
+ 160000 500     163.5       22.0   177.0
+ 640000  50     133.0       21.0   132.5
+ 640000 100     125.5       21.0   140.5
+ 640000 200     153.0       19.0   169.0
+ 640000 500     149.5       20.5   163.5
+2560000  50     207.0       33.0   148.0
+2560000 100     144.0       24.0  -198.0
+2560000 200     126.5       23.0   113.5
+2560000 500     148.5       18.5   160.5
+  TpreWrite 125.5 bis 207.0 | TpostWrite 18.5 bis 33.0 | Tappend ohne SF 100/2,56M 113.5 bis 177.0
+
+=== 2b Position 0, Delta ohne interne Messung: Median der drei Laufmediane (ms), Position 0 minus Positionen 1-8
+             preAppend  append  preWrite  postWrite  n_p0_je_lauf
+sf  mopt                                                         
+50  160000       158.0    27.0      -0.5       22.0          89.0
+    640000       157.5    73.0      -3.0       17.5          22.0
+    2560000      183.0   -83.0      66.0       45.0           5.0
+500 160000       159.0    66.0      25.0       21.0         899.0
+
+=== 3 Write-Stage in allen Laeufen (stagekennzahlen; Micro-Batches ohne den ersten und mit mindestens 60 % von MOPT)
+  laeufe 96 | batches 181458 | write_job 181458 | eine_stage 181458 | tasks12 181458 | gelesen_gleich 181458 | geschrieben_gleich 181458

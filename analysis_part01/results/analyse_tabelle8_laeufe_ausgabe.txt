@@ -1,0 +1,45 @@
+Commits 1-50       iceberg Zellen 12 | gepoolt  350- 382 | Median der Laufmediane  334- 385 | groesste Abweichung gepoolt gegen Median der Laeufe 4.6 % | groesste Spanne der drei Laeufe 8.7 %
+Commits 1-50       delta   Zellen 12 | gepoolt  271- 378 | Median der Laufmediane  264- 326 | groesste Abweichung gepoolt gegen Median der Laeufe 16.0 % | groesste Spanne der drei Laeufe 57.2 %
+Commits 150-220    iceberg Zellen 10 | gepoolt  344- 358 | Median der Laufmediane  345- 358 | groesste Abweichung gepoolt gegen Median der Laeufe 1.4 % | groesste Spanne der drei Laeufe 5.8 %
+Commits 150-220    delta   Zellen 10 | gepoolt  257- 277 | Median der Laufmediane  254- 281 | groesste Abweichung gepoolt gegen Median der Laeufe 4.3 % | groesste Spanne der drei Laeufe 66.8 %
+Commits 800-899    iceberg Zellen  6 | gepoolt  500- 518 | Median der Laufmediane  504- 518 | groesste Abweichung gepoolt gegen Median der Laeufe 2.6 % | groesste Spanne der drei Laeufe 9.3 %
+Commits 800-899    delta   Zellen  6 | gepoolt  320- 345 | Median der Laufmediane  313- 346 | groesste Abweichung gepoolt gegen Median der Laeufe 5.0 % | groesste Spanne der drei Laeufe 49.4 %
+Commits 1700-1799  iceberg Zellen  4 | gepoolt  676- 710 | Median der Laufmediane  670- 715 | groesste Abweichung gepoolt gegen Median der Laeufe 1.0 % | groesste Spanne der drei Laeufe 6.0 %
+Commits 1700-1799  delta   Zellen  4 | gepoolt  404- 443 | Median der Laufmediane  402- 444 | groesste Abweichung gepoolt gegen Median der Laeufe 1.1 % | groesste Spanne der drei Laeufe 20.9 %
+Commits 3400-3599  iceberg Zellen  2 | gepoolt 1050-1052 | Median der Laufmediane 1050-1050 | groesste Abweichung gepoolt gegen Median der Laeufe 0.1 % | groesste Spanne der drei Laeufe 3.1 %
+Commits 3400-3599  delta   Zellen  2 | gepoolt  591- 606 | Median der Laufmediane  592- 602 | groesste Abweichung gepoolt gegen Median der Laeufe 0.7 % | groesste Spanne der drei Laeufe 9.4 %
+Commits 8500-8999  iceberg Zellen  1 | gepoolt 1807-1807 | Median der Laufmediane 1806-1806 | groesste Abweichung gepoolt gegen Median der Laeufe 0.1 % | groesste Spanne der drei Laeufe 1.2 %
+Commits 8500-8999  delta   Zellen  1 | gepoolt 1017-1017 | Median der Laufmediane 1027-1027 | groesste Abweichung gepoolt gegen Median der Laeufe 1.0 % | groesste Spanne der drei Laeufe 4.2 %
+
+Iceberg SF 100 / 2,56M, Fenster 1-50, je Lauf:
+     median   mean  count
+rep                      
+1     371.0  491.4     50
+2     380.0  406.9     50
+3     368.0  405.3     50
+gepoolt: 371.5 | ohne Lauf 1: 371.5
+
+Zellen mit Spanne der drei Laeufe ueber 5 % oder Abweichung gepoolt gegen Median der Laeufe ueber 2 %:
+ format  sf    mopt  gepoolt  median   min   max  count   fenster  abw_pct  spanne_pct
+  delta  50  160000    273.5   272.0 262.5 291.5      3      1-50      0.6        11.0
+  delta 100  160000    271.5   264.0 263.0 284.5      3      1-50      2.8         8.2
+  delta 100  640000    273.5   273.0 269.0 283.0      3      1-50      0.2         5.2
+  delta 100 2560000    378.0   326.0 303.5 477.0      3      1-50     16.0        57.2
+  delta 200  160000    285.0   284.0 280.5 304.0      3      1-50      0.4         8.4
+iceberg 100  640000    377.0   378.0 363.0 385.5      3      1-50     -0.3         6.2
+iceberg 200  160000    364.5   366.0 350.0 374.0      3      1-50     -0.4         6.9
+iceberg 500 2560000    350.0   334.5 334.0 363.0      3      1-50      4.6         8.7
+  delta 100  160000    267.0   256.0 253.0 422.0      3   150-220      4.3        66.8
+  delta 100  640000    269.0   268.0 267.0 288.0      3   150-220      0.4         7.9
+  delta 200  160000    277.0   281.0 270.0 298.0      3   150-220     -1.4        10.4
+  delta 500  640000    265.0   267.0 255.0 270.0      3   150-220     -0.7         5.9
+iceberg 100  640000    351.0   347.0 347.0 367.0      3   150-220      1.2         5.8
+  delta  50  160000    319.5   315.0 310.0 329.5      3   800-899      1.4         6.3
+  delta 100  160000    328.5   313.0 313.0 467.5      3   800-899      5.0        49.4
+  delta 200  160000    338.0   340.5 331.0 351.0      3   800-899     -0.7         6.0
+  delta 500  160000    345.0   345.5 342.0 359.5      3   800-899     -0.1         5.1
+iceberg 200  160000    501.5   515.0 473.5 517.5      3   800-899     -2.6         9.3
+  delta 200  160000    443.0   444.0 422.5 485.5      3 1700-1799     -0.2        14.9
+  delta 500  160000    442.0   444.0 426.5 515.5      3 1700-1799     -0.5        20.9
+iceberg 200  160000    676.0   669.5 662.5 702.5      3 1700-1799      1.0         6.0
+  delta 200  160000    606.0   602.0 588.0 643.0      3 3400-3599      0.7         9.4

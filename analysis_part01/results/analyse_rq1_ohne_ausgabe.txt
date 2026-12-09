@@ -1,0 +1,73 @@
+Laeufe ohne Messung, Commits 1 bis 55, Anker aus dem Event Log; Median je Lauf
+ format  sf    mopt  rep  n        rc  anteil_verz  append  preWrite  physWrite  postWrite  append_ohne_verz  preWrite_ohne_verz  physWrite_ohne_verz  postWrite_ohne_verz
+  delta  50  160000    1 55  159994.0          0.3  4817.0     838.0     1591.0     1527.0            3935.5               818.0               1383.0               1346.0
+  delta  50  160000    2 55  159994.0          0.1  1570.0     775.0      506.0      262.0            1559.0               769.0                495.0                260.0
+  delta  50  160000    3 55  159994.0          0.1  1559.0     767.0      506.0      255.0            1545.5               763.5                485.0                255.0
+iceberg  50  160000    1 55  159994.0          0.4   758.0      26.0      463.0      181.0             602.0                25.0                400.5                170.5
+iceberg  50  160000    2 55  159994.0          0.1  4090.0      28.0     1344.0     2738.0            3925.0                28.0               1321.0               2337.0
+iceberg  50  160000    3 55  159994.0          0.1   583.0      22.0      389.0      167.0             562.0                22.0                380.0                168.0
+  delta  50  640000    1 55  639993.0          0.3  2337.0     772.0     1234.0      267.0            2260.0               768.0               1211.0                267.0
+  delta  50  640000    2 55  639993.0          0.3  2327.0     764.0     1249.0      258.0            2260.0               764.0               1201.0                258.0
+  delta  50  640000    3 55  639993.0          0.3  2328.0     751.0     1210.0      259.0            2243.0               774.0               1194.0                259.0
+iceberg  50  640000    1 55  639993.0          0.1  1244.0      22.0     1036.0      178.0            1217.0                22.0               1022.0                178.0
+iceberg  50  640000    2 55  639993.0          0.3  1347.0      23.0     1144.0      185.0            1278.0                23.0               1057.0                176.5
+iceberg  50  640000    3 55  639993.0          0.2  1262.0      21.0     1059.0      177.0            1203.0                21.0               1010.0                175.0
+  delta  50 2560000    1 55 2559994.0          0.7  5007.0     759.0     3919.0      260.0            4762.0               802.0               3765.0                259.0
+  delta  50 2560000    2 55 2559994.0          0.9  5014.0     767.0     3962.0      269.0            4784.0               742.0               3686.0                270.0
+  delta  50 2560000    3 55 2559994.0          0.7  4904.0     767.0     3841.0      264.0            4832.5               814.5               3693.5                267.5
+iceberg  50 2560000    1 55 2559994.0          0.8  4208.0      22.0     3754.0      170.0            3745.5                25.0               3538.0                167.5
+iceberg  50 2560000    2 55 2559994.0          0.4  3675.0      27.0     3447.0      183.0            3558.5                26.0               3338.0                181.5
+iceberg  50 2560000    3 55 2559994.0          0.5  3715.0      27.0     3503.0      179.0            3556.5                25.0               3360.0                175.5
+  delta 500  160000    1 55  159995.0          0.1  1596.0     796.0      516.0      258.0            1594.0               795.5                510.5                257.5
+  delta 500  160000    2 55  159995.0          0.1  1562.0     772.0      509.0      242.0            1544.0               768.0                508.0                242.0
+  delta 500  160000    3 55  159995.0          0.1  1555.0     778.0      521.0      252.0            1547.0               775.5                518.0                248.5
+iceberg 500  160000    1 55  159995.0          0.1   618.0      30.0      408.0      184.0             612.0                30.0                390.0                183.5
+iceberg 500  160000    2 55  159995.0          0.0   586.0      29.0      388.0      174.0             585.0                29.0                381.0                174.0
+iceberg 500  160000    3 55  159995.0          0.1   607.0      29.0      414.0      164.0             594.5                29.0                394.5                162.5
+
+== alle Micro-Batches (SF 50, drei Zellen je Format; Zellwert = Median der drei Laeufe)
+iceberg Zellwerte:
+         append  preWrite  physWrite  postWrite
+mopt                                           
+160000    758.0      26.0      463.0      181.0
+640000   1262.0      22.0     1059.0      178.0
+2560000  3715.0      27.0     3503.0      179.0
+   append     a =    517 ms (je Wiederholung 426, 2788, 401), b = 1.245 us/rec (1.47, 0.22, 1.30)
+   preWrite   a =     24 ms (je Wiederholung 25, 26, 21), b = 0.001 us/rec (-0.00, 0.00, 0.00)
+   physWrite  a =    254 ms (je Wiederholung 201, 894, 205), b = 1.268 us/rec (1.38, 0.97, 1.29)
+   postWrite  a =    180 ms (je Wiederholung 181, 1887, 170), b = -0.000 us/rec (-0.00, -0.76, 0.00)
+delta Zellwerte:
+         append  preWrite  physWrite  postWrite
+mopt                                           
+160000   1570.0     775.0      506.0      262.0
+640000   2328.0     764.0     1234.0      259.0
+2560000  5007.0     767.0     3919.0      264.0
+   append     a =   1376 ms (je Wiederholung 3545, 1375, 1386), b = 1.422 us/rec (0.45, 1.42, 1.38)
+   preWrite   a =    771 ms (je Wiederholung 818, 771, 759), b = -0.002 us/rec (-0.03, -0.00, 0.00)
+   physWrite  a =    301 ms (je Wiederholung 1025, 302, 302), b = 1.415 us/rec (1.09, 1.43, 1.38)
+   postWrite  a =    260 ms (je Wiederholung 1108, 259, 256), b = 0.001 us/rec (-0.38, 0.00, 0.00)
+
+== ohne Micro-Batches mit verzoegerter Schreib-Task (SF 50, drei Zellen je Format; Zellwert = Median der drei Laeufe)
+iceberg Zellwerte:
+         append_ohne_verz  preWrite_ohne_verz  physWrite_ohne_verz  postWrite_ohne_verz
+mopt                                                                                   
+160000              602.0                25.0                400.0                170.0
+640000             1217.0                22.0               1022.0                176.0
+2560000            3558.0                25.0               3360.0                176.0
+   append     a =    417 ms (je Wiederholung 386, 2663, 383), b = 1.228 us/rec (1.31, 0.23, 1.24)
+   preWrite   a =     24 ms (je Wiederholung 24, 26, 21), b = 0.000 us/rec (0.00, -0.00, 0.00)
+   physWrite  a =    218 ms (je Wiederholung 188, 853, 198), b = 1.229 us/rec (1.31, 0.94, 1.24)
+   postWrite  a =    173 ms (je Wiederholung 175, 1616, 170), b = 0.001 us/rec (-0.00, -0.64, 0.00)
+delta Zellwerte:
+         append_ohne_verz  preWrite_ohne_verz  physWrite_ohne_verz  postWrite_ohne_verz
+mopt                                                                                   
+160000             1559.0               769.0                495.0                260.0
+640000             2260.0               768.0               1201.0                259.0
+2560000            4784.0               802.0               3694.0                268.0
+   append     a =   1372 ms (je Wiederholung 2960, 1372, 1346), b = 1.335 us/rec (0.62, 1.34, 1.36)
+   preWrite   a =    763 ms (je Wiederholung 796, 771, 760), b = 0.015 us/rec (0.00, -0.01, 0.02)
+   physWrite  a =    315 ms (je Wiederholung 900, 316, 305), b = 1.323 us/rec (1.09, 1.32, 1.33)
+   postWrite  a =    258 ms (je Wiederholung 988, 257, 255), b = 0.003 us/rec (-0.32, 0.00, 0.00)
+
+Zum Vergleich Tabelle 5 (mit Messung, Zeitstempel im Prozess, zwoelf Zellen): Iceberg Tappend a = 431 ms, b = 1.27; Delta a = 1,411 ms, b = 1.63;
+Tphys: 209 + 1.27 (Iceberg), 350 + 1.53 (Delta). Tcall (Beginn des Appends im Event Log spaeter): 27 bis 34 ms (Iceberg), 35 bis 45 ms (Delta).

@@ -1,0 +1,235 @@
+DATEN: 72 Laeufe, 24 Zellen, 120396 ausgewertete Batches
+
+=== RQ1 Zerlegbarkeit und Konsistenz
+         batches     ok  fehlend_nicht_letzter  ausgewertet
+format                                                     
+delta      60270  60234                      0        60198
+iceberg    60270  60234                      0        60198
+Identitaet addBatch (B1+B2+B3-addBatch), max |Abweichung| ms je Format: {'delta': 0.0, 'iceberg': 0.0}
+Identitaet Append (A1+A2+A3-Append), max |Abweichung| ms: {'delta': 0.0, 'iceberg': 0.0}
+Summe der Trigger-Phasen minus Trigger, Median ms (Spanne der Laeufe): {'delta': '-2--2', 'iceberg': '-2--2'}
+Append rekonstruiert gegen gemessen: max |Abweichung| ms {'delta': 1.0, 'iceberg': 5.0} | Batches mit mehr als 1 ms {'delta': 0, 'iceberg': 3}
+Append-Jobs je Batch: {'delta': ['3/5'], 'iceberg': ['1']}
+
+=== RQ2 Zusammensetzung (Zellenwerte; Spanne ueber SF), Anteile in %
+delta     160000 | Trigger: latestOffset 0.1-0.1 wal 0.2-0.3 planning 0.1-0.1 addBatch 99.1-99.4 commitOffsets 0.2-0.3 | addBatch: vor 5-7 Append 23-27 nach 66-71 | Append: vorWrite 54-61 Write 27-33 nachWrite 9-14
+delta     640000 | Trigger: latestOffset 0.1-0.1 wal 0.2-0.2 planning 0.1-0.1 addBatch 99.4-99.5 commitOffsets 0.2-0.2 | addBatch: vor 8-9 Append 24-24 nach 67-68 | Append: vorWrite 32-36 Write 54-57 nachWrite 8-9
+delta    2560000 | Trigger: latestOffset 0.1-0.1 wal 0.1-0.1 planning 0.0-0.0 addBatch 99.6-99.7 commitOffsets 0.1-0.1 | addBatch: vor 10-14 Append 24-25 nach 60-65 | Append: vorWrite 15-17 Write 76-79 nachWrite 5-5
+iceberg   160000 | Trigger: latestOffset 0.1-0.1 wal 0.3-0.4 planning 0.1-0.2 addBatch 98.9-99.1 commitOffsets 0.3-0.4 | addBatch: vor 8-10 Append 11-15 nach 76-80 | Append: vorWrite 6-8 Write 59-66 nachWrite 26-34
+iceberg   640000 | Trigger: latestOffset 0.1-0.1 wal 0.2-0.3 planning 0.1-0.1 addBatch 99.2-99.3 commitOffsets 0.2-0.3 | addBatch: vor 11-12 Append 15-19 nach 69-73 | Append: vorWrite 3-4 Write 82-87 nachWrite 10-14
+iceberg  2560000 | Trigger: latestOffset 0.1-0.1 wal 0.1-0.1 planning 0.0-0.1 addBatch 99.6-99.6 commitOffsets 0.1-0.1 | addBatch: vor 12-13 Append 21-22 nach 64-67 | Append: vorWrite 1-1 Write 94-95 nachWrite 4-5
+
+=== RQ3a Abhaengigkeit von MOPT: Zellenwerte in ms, Median ueber SF
+                 T_trigger  B1_preAppend  B2_append  B3_postAppend  A1_preWrite  A2_physicalWrite  A3_postWrite
+format  mopt                                                                                                   
+delta   160000      8838.0         490.0     2060.0         6046.0       1095.0             654.0         218.0
+        640000     11226.0         886.0     2690.0         7491.0        892.0            1503.0         232.0
+        2560000    21748.0        2620.0     5252.0        13394.0        844.0            4078.0         248.0
+iceberg 160000      4996.0         471.0      584.0         3778.0         43.0             350.0         166.0
+        640000      7778.0         854.0     1220.0         5454.0         46.0            1003.0         164.0
+        2560000    17150.0        2146.0     3616.0        11208.0         49.0            3385.0         168.0
+
+=== RQ3b Abhaengigkeit von SF: Zellenwerte in ms
+T_trigger
+sf                   50       100      200      500
+format  mopt                                       
+delta   160000    6186.0   7932.0   9743.0  10233.0
+        640000   10637.0  11119.0  11332.0  12020.0
+        2560000  20332.0  28428.0  21158.0  22338.0
+iceberg 160000    4815.0   4856.0   5136.0   6000.0
+        640000    7513.0   7657.0   7898.0   8022.0
+        2560000  17221.0  17185.0  17115.0  16965.0
+B2_append
+sf                  50      100     200     500
+format  mopt                                   
+delta   160000   1616.0  1875.0  2245.0  2698.0
+        640000   2544.0  2711.0  2670.0  2846.0
+        2560000  5045.0  6373.0  5210.0  5295.0
+iceberg 160000    563.0   560.0   865.0   604.0
+        640000   1219.0  1221.0  1523.0  1208.0
+        2560000  3611.0  3621.0  3834.0  3588.0
+A1_preWrite
+sf                 50     100     200     500
+format  mopt                                 
+delta   160000   896.0  988.0  1202.0  1627.0
+        640000   824.0  874.0   910.0  1046.0
+        2560000  802.0  849.0   840.0   878.0
+iceberg 160000    44.0   42.0    42.0    44.0
+        640000    48.0   47.0    45.0    45.0
+        2560000   53.0   52.0    46.0    46.0
+A2_physicalWrite
+sf                  50      100     200     500
+format  mopt                                   
+delta   160000    457.0   504.0   808.0   803.0
+        640000   1456.0  1515.0  1492.0  1514.0
+        2560000  3980.0  4822.0  4061.0  4094.0
+iceberg 160000    353.0   347.0   372.0   344.0
+        640000   1000.0  1006.0  1325.0   988.0
+        2560000  3376.0  3394.0  3630.0  3374.0
+A3_postWrite
+sf                 50     100    200    500
+format  mopt                               
+delta   160000   214.0  211.0  224.0  222.0
+        640000   237.0  239.0  227.0  226.0
+        2560000  253.0  271.0  242.0  238.0
+iceberg 160000   162.0  170.0  153.0  205.0
+        640000   164.0  164.0  148.0  170.0
+        2560000  175.0  172.0  150.0  164.0
+B3_postAppend
+sf                   50       100      200      500
+format  mopt                                       
+delta   160000    3986.0   5522.0   6693.0   6569.0
+        640000    7110.0   7404.0   7578.0   7922.0
+        2560000  13059.0  17069.0  13292.0  13496.0
+iceberg 160000    3703.0   3746.0   3810.0   4708.0
+        640000    5362.0   5511.0   5398.0   5800.0
+        2560000  11366.0  11384.0  11050.0  11010.0
+Anteil Append an addBatch in % je SF
+sf                50    100   200   500
+format  mopt                           
+delta   160000   26.7  23.4  23.1  27.3
+        640000   24.3  24.4  23.8  23.8
+        2560000  24.9  25.3  24.8  24.4
+iceberg 160000   11.9  11.8  15.0  10.8
+        640000   16.5  16.2  19.5  15.3
+        2560000  21.2  21.0  22.1  21.3
+
+=== RQ3c Verlauf im Lauf: letztes Zehntel / zweites Zehntel (Zellenwerte)
+T_trigger
+sf                50    100   200   500
+format  mopt                           
+delta   160000   1.04  1.08  1.16  1.35
+        640000   0.99  1.27  1.01  1.05
+        2560000  0.98  0.86  0.99  0.89
+iceberg 160000   1.05  1.07  1.20  1.30
+        640000   0.99  0.98  1.02  1.09
+        2560000  0.98  0.97  1.01  1.00
+B2_append
+sf                50    100   200   500
+format  mopt                           
+delta   160000   1.05  1.20  1.29  1.58
+        640000   1.00  1.20  1.06  1.12
+        2560000  0.99  0.79  1.02  0.97
+iceberg 160000   1.07  1.01  1.10  1.12
+        640000   1.02  1.01  1.00  1.02
+        2560000  1.00  1.01  1.01  1.01
+A1_preWrite
+sf                50    100   200   500
+format  mopt                           
+delta   160000   1.17  1.30  1.55  2.07
+        640000   1.09  1.11  1.14  1.35
+        2560000  1.11  1.05  1.08  1.03
+iceberg 160000   0.92  0.95  1.00  0.98
+        640000   0.87  0.92  0.96  1.00
+        2560000  0.74  0.88  0.90  0.94
+A2_physicalWrite
+sf                50    100   200   500
+format  mopt                           
+delta   160000   1.00  1.56  1.03  1.02
+        640000   1.00  1.13  1.02  1.00
+        2560000  1.00  0.80  1.02  0.97
+iceberg 160000   1.08  0.99  1.20  1.01
+        640000   1.04  1.01  1.00  1.01
+        2560000  1.00  1.02  1.02  1.01
+A3_postWrite
+sf                50    100   200   500
+format  mopt                           
+delta   160000   0.96  1.00  0.99  0.98
+        640000   0.92  1.00  0.97  0.98
+        2560000  0.92  0.77  0.90  0.89
+iceberg 160000   1.08  1.10  1.27  1.45
+        640000   0.97  1.01  1.06  1.13
+        2560000  0.95  1.00  0.95  1.01
+B3_postAppend
+sf                50    100   200   500
+format  mopt                           
+delta   160000   1.03  1.05  1.11  1.28
+        640000   0.99  1.19  1.01  1.06
+        2560000  0.96  0.85  0.98  0.96
+iceberg 160000   1.05  1.09  1.22  1.37
+        640000   0.97  0.97  1.02  1.09
+        2560000  0.96  0.96  1.00  1.00
+
+=== RQ3d Stabilitaet
+innerhalb der Laeufe: p95/p50 des Triggers, Quantile ueber die Laeufe
+          min   25%   50%   75%   max
+format                               
+delta    1.20  1.43  1.59  1.84  3.06
+iceberg  1.05  1.09  1.11  1.88  4.93
+Anteil Batches ueber dem 2-Fachen des Laufmedians (alle Batches je Format): {'delta': np.float64(2.9), 'iceberg': np.float64(3.4)}
+Laeufe ohne solchen Batch: {'delta': 13, 'iceberg': 20} von je 36
+zwischen den Laeufen (max/min-1) T_trigger          Median 0.039 | Zellen ueber 10 %: 7 von 24
+zwischen den Laeufen (max/min-1) B2_append          Median 0.028 | Zellen ueber 10 %: 6 von 24
+zwischen den Laeufen (max/min-1) A2_physicalWrite   Median 0.024 | Zellen ueber 10 %: 7 von 24
+zwischen den Laeufen (max/min-1) A3_postWrite       Median 0.025 | Zellen ueber 10 %: 4 von 24
+Streuungszerlegung von log(Zeit): Zellen / Wiederholungen / innerhalb des Laufs
+  delta    T_trigger          0.41 / 0.06 / 0.53
+  delta    B2_append          0.26 / 0.02 / 0.72
+  delta    A2_physicalWrite   0.59 / 0.02 / 0.40
+  iceberg  T_trigger          0.53 / 0.03 / 0.44
+  iceberg  B2_append          0.49 / 0.05 / 0.47
+  iceberg  A2_physicalWrite   0.68 / 0.04 / 0.29
+
+=== RQ4 Grenze: Verschiebung L - A2 (ms), Zellenwerte; Spanne ueber SF
+delta     160000 | Verschiebung 200-213 ms | Anteil Batches mit Verschiebung > 0: 100-100 % | Minimum 163-171 ms | Verschiebung / Zeit nach dem Write 0.95-0.95
+delta     640000 | Verschiebung 215-226 ms | Anteil Batches mit Verschiebung > 0: 100-100 % | Minimum 174-193 ms | Verschiebung / Zeit nach dem Write 0.95-0.95
+delta    2560000 | Verschiebung 226-258 ms | Anteil Batches mit Verschiebung > 0: 100-100 % | Minimum 189-204 ms | Verschiebung / Zeit nach dem Write 0.95-0.96
+iceberg   160000 | Verschiebung 0-0 ms | Anteil Batches mit Verschiebung > 0: 0-0 % | Minimum 0-0 ms | Verschiebung / Zeit nach dem Write 0.00-0.00
+iceberg   640000 | Verschiebung 0-0 ms | Anteil Batches mit Verschiebung > 0: 0-0 % | Minimum 0-0 ms | Verschiebung / Zeit nach dem Write 0.00-0.00
+iceberg  2560000 | Verschiebung 0-0 ms | Anteil Batches mit Verschiebung > 0: 0-0 % | Minimum 0-0 ms | Verschiebung / Zeit nach dem Write 0.00-0.00
+Delta nach Zahl der Append-Jobs (alle Batches): Median Verschiebung / Zeit nach dem Write
+                       A4_boundaryShift  A3_postWrite
+mopt    n_append_jobs                                
+160000  3                         208.0         219.0
+        5                        2836.0        2925.0
+640000  3                         215.0         226.0
+        5                        1915.0        1968.0
+2560000 3                         227.0         239.0
+        5                        1643.0        1698.0
+
+=== ERGAENZUNG Laeufe ohne interne Messung (SF50), Median der drei Laufmediane in ms; daneben mit Messung
+T_trigger
+                   ohne      mit  ohne/mit
+format  mopt                              
+delta   160000   1862.0   6186.0      0.30
+        640000   2570.0  10637.0      0.24
+        2560000  5415.0  20332.0      0.27
+iceberg 160000    874.0   4815.0      0.18
+        640000   1596.0   7513.0      0.21
+        2560000  4075.0  17221.0      0.24
+B2_append
+                   ohne     mit  ohne/mit
+format  mopt                             
+delta   160000   1505.0  1616.0      0.93
+        640000   2196.0  2544.0      0.86
+        2560000  5007.0  5045.0      0.99
+iceberg 160000    552.0   563.0      0.98
+        640000   1254.0  1219.0      1.03
+        2560000  3715.0  3611.0      1.03
+A1_preWrite
+                  ohne    mit  ohne/mit
+format  mopt                           
+delta   160000   805.0  896.0      0.90
+        640000   758.0  824.0      0.92
+        2560000  767.0  802.0      0.96
+iceberg 160000    17.0   44.0      0.39
+        640000    18.0   48.0      0.38
+        2560000   27.0   53.0      0.51
+A2_physicalWrite
+                   ohne     mit  ohne/mit
+format  mopt                             
+delta   160000    455.0   457.0      1.00
+        640000   1171.0  1456.0      0.80
+        2560000  3919.0  3980.0      0.98
+iceberg 160000    359.0   353.0      1.02
+        640000   1046.0  1000.0      1.05
+        2560000  3503.0  3376.0      1.04
+A3_postWrite
+                  ohne    mit  ohne/mit
+format  mopt                           
+delta   160000   220.0  214.0      1.03
+        640000   240.0  237.0      1.01
+        2560000  264.0  253.0      1.04
+iceberg 160000   162.0  162.0      1.00
+        640000   172.0  164.0      1.05
+        2560000  179.0  175.0      1.02

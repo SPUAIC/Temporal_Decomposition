@@ -1,0 +1,121 @@
+Laeufe 90 | Micro-Batches 127476 | Schreib-Tasks 1529712 | fehlgeschlagen oder wiederholt 0 | Locality {'PROCESS_LOCAL': 1529712}
+
+=== 1 Verteilung des Abstands zur Median-Task: Anteil der Schreib-Tasks je Klasse von 50 ms (%), untere Klassengrenze
+                 -100  -50    0     50    100   150   200   250   300   350   400   450   500   550   600   650   700   750
+format  mopt                                                                                                               
+delta   160000    4.7  43.8  37.9   3.3   1.1   0.8   0.4   0.2   0.6   2.9   2.9   0.6   0.2   0.1   0.1   0.0   0.0   0.3
+        640000   19.7  29.4  20.7   6.1   3.2   2.1   1.6   1.8   3.0   4.0   3.5   2.1   1.1   0.5   0.3   0.2   0.1   0.6
+        2560000  35.1  14.1  13.1   6.0   4.6   3.9   3.6   3.4   2.9   2.6   2.2   1.9   1.5   1.1   0.9   0.6   0.5   2.2
+iceberg 160000    1.8  46.4  45.4   2.1   1.1   0.3   0.1   0.0   0.1   1.0   1.2   0.1   0.1   0.0   0.0   0.0   0.0   0.1
+        640000   11.5  37.1  31.3   8.4   3.1   1.4   0.9   0.8   1.0   1.3   1.4   0.8   0.3   0.1   0.1   0.1   0.0   0.3
+        2560000  31.1  18.4  18.0   9.3   6.6   4.7   3.2   2.2   1.6   1.1   1.0   0.7   0.6   0.4   0.2   0.2   0.1   0.5
+
+=== 2 Langsame Tasks: Quantile des Abstands (ms); Median der Anteile am Abstand: CPU, GC, uebrige Laufzeit im Executor, Deserialisierung
+                   0.1   0.25    0.5   0.75     0.9  anteil_cpu  anteil_gc  anteil_rest  anteil_deser  datensaetze_verh  bytes_verh
+format  mopt                                                                                                                       
+delta   160000   348.0  376.0  403.0  433.0  501.00       0.007      0.000        0.997         0.000               1.0         1.0
+        640000   299.0  343.5  398.0  463.5  556.50       0.050      0.000        0.974         0.001               1.0         1.0
+        2560000  279.0  326.5  420.5  562.5  778.55       0.307      0.000        0.729         0.001               1.0         1.0
+iceberg 160000   365.0  388.0  405.0  428.0  516.50       0.007      0.000        0.991         0.000               1.0         1.0
+        640000   289.5  338.5  399.0  456.5  553.95       0.067      0.000        0.939         0.000               1.0         1.0
+        2560000  267.5  298.5  368.0  481.5  619.50       0.689      0.003        0.271         0.000               1.0         1.0
+
+=== 3 Bindung: Anteil der langsamen Tasks je Partition (%; gleichverteilt waeren 8,3) und je Host gegen Anteil aller Schreib-Tasks je Host (%)
+index      0    1    2    3    4    5    6    7    8    9    10   11
+format                                                              
+delta     8.8  7.5  9.3  8.6  8.0  9.6  8.1  8.9  8.3  8.4  6.7  7.8
+iceberg  10.6  6.3  9.5  8.9  8.9  8.9  9.2  9.1  8.1  8.1  6.1  6.3
+                       langsam  alle
+format  host                        
+delta   172.16.30.254     26.7  25.0
+        172.16.31.158     24.5  25.0
+        172.16.31.205     18.5  16.7
+        172.16.30.123     16.1  16.7
+        172.16.31.71      14.2  16.7
+iceberg 172.16.30.254     29.0  25.0
+        172.16.31.158     26.2  25.0
+        172.16.31.205     18.0  16.7
+        172.16.30.123     14.4  16.7
+        172.16.31.71      12.4  16.7
+    Zahl langsamer Tasks je betroffenem Micro-Batch (Anteil %)
+                    1     2     3     4
+format  mopt                           
+delta   160000   52.0  28.0  12.0   8.0
+        640000   25.0  27.0  23.0  25.0
+        2560000  23.0  27.0  25.0  25.0
+iceberg 160000   64.0  23.0   8.0   5.0
+        640000   36.0  26.0  20.0  18.0
+        2560000  48.0  28.0  15.0   9.0
+
+=== 4 Anteil langsamer Schreib-Tasks nach Kalendertag (UTC), %
+ format messung        tag  tasks  anteil  laeufe
+  delta     mit 2026-09-12  57636     8.4       1
+  delta     mit 2026-09-13  50352    10.6       1
+  delta     mit 2026-09-26  80844     9.4       1
+  delta     mit 2026-09-27  60492     8.6       2
+  delta     mit 2026-09-28  74640     9.9       1
+  delta     mit 2026-10-03   6732    20.6       1
+  delta     mit 2026-10-04  26916    18.8       3
+  delta     mit 2026-10-05  40524    19.1       2
+  delta     mit 2026-10-06  26988    19.6       1
+  delta     mit 2026-10-07  43188     8.7       1
+  delta     mit 2026-10-08  65160     8.5       2
+  delta     mit 2026-10-09  21216    10.7       1
+  delta     mit 2026-10-12  10788    17.2       1
+  delta     mit 2026-10-14  10788    18.1       1
+  delta     mit 2026-10-15  10788    17.1       1
+  delta     mit 2026-10-16   8064    18.7       3
+  delta     mit 2026-10-18  15960    10.2       1
+  delta     mit 2026-10-19  48804     5.3       3
+  delta     mit 2026-10-20  16164    18.0       3
+  delta     mit 2026-10-21   3996    22.9       3
+  delta     mit 2026-10-22  10788     3.9       1
+  delta     mit 2026-10-24  10044    14.9       6
+  delta     mit 2026-11-25  21576     0.5       2
+  delta    ohne 2026-11-24  35052     1.2       4
+  delta    ohne 2026-11-25   7356     5.0       5
+iceberg     mit 2026-11-04  43188     5.1       1
+iceberg     mit 2026-11-05  43188     5.7       1
+iceberg     mit 2026-11-06  43188     4.8       1
+iceberg     mit 2026-11-07  21576    18.1       2
+iceberg     mit 2026-11-08  40440     7.9       5
+iceberg     mit 2026-11-09  48564     1.4       3
+iceberg     mit 2026-11-10  13440     3.9       4
+iceberg     mit 2026-11-11   1332     7.1       1
+iceberg     mit 2026-11-13 107988     0.4       1
+iceberg     mit 2026-11-15 107988     0.7       1
+iceberg     mit 2026-11-16 107988     6.8       1
+iceberg     mit 2026-11-17  26988     3.0       1
+iceberg     mit 2026-11-18  26988     2.2       1
+iceberg     mit 2026-11-19  26988     2.6       1
+iceberg     mit 2026-11-20  20196     6.5       3
+iceberg     mit 2026-11-21  32364     0.3       3
+iceberg     mit 2026-11-22  10044     2.6       6
+iceberg    ohne 2026-11-22  32364     2.6       3
+iceberg    ohne 2026-11-23   8724     5.4       4
+iceberg    ohne 2026-11-24   1320     6.1       2
+    Spanne ueber die Tage: {('delta', 'mit'): {'min': 0.5, 'median': 10.7, 'max': 22.9}, ('delta', 'ohne'): {'min': 1.2, 'median': 3.1, 'max': 5.0}, ('iceberg', 'mit'): {'min': 0.3, 'median': 3.9, 'max': 18.1}, ('iceberg', 'ohne'): {'min': 2.6, 'median': 5.4, 'max': 6.1}}
+    nur MOPT 160k und 640k (Kriterium trennscharf):
+                 min  median   max
+format  messung                   
+delta   mit      0.5    10.4  19.6
+        ohne     1.2     2.0   2.8
+iceberg mit      0.3     2.6  18.1
+        ohne     2.6     3.6   4.5
+
+=== 5 Anteil langsamer Tasks je Zelle (Median und Spanne der drei Laeufe, %)
+                          min                   median                     max                  
+sf                        50    100   200   500    50    100   200   500   50    100   200   500
+format  messung mopt                                                                            
+delta   mit     160000    0.4   4.9   8.7   9.1    0.7   5.2   8.7   9.4   3.9   9.4   9.3   9.6
+                640000   14.2  17.4  17.1  18.4   15.0  17.8  17.2  18.8  15.0  18.9  18.1  19.6
+                2560000  14.1  20.1  17.8  20.4   16.4  23.5  19.0  20.4  16.7  25.2  19.4  20.6
+        ohne    160000    0.4   NaN   NaN   NaN    0.5   NaN   NaN   NaN   2.4   NaN   NaN   NaN
+                640000    2.0   NaN   NaN   NaN    2.8   NaN   NaN   NaN   2.8   NaN   NaN   NaN
+                2560000   9.7   NaN   NaN   NaN    9.8   NaN   NaN   NaN  13.3   NaN   NaN   NaN
+iceberg mit     160000    0.2   0.4   4.8   0.4    0.3   0.6   5.1   0.7   0.5   1.2   5.7   6.8
+                640000    1.3   2.0  18.1   2.2    1.5   2.5  18.1   2.6   1.9   6.6  18.2   3.0
+                2560000   6.5   7.0   8.0   6.2    6.5   7.1  16.3   6.3   6.7  13.8  17.0   6.9
+        ohne    160000    1.8   NaN   NaN   NaN    3.0   NaN   NaN   NaN   3.0   NaN   NaN   NaN
+                640000    3.4   NaN   NaN   NaN    4.6   NaN   NaN   NaN   5.7   NaN   NaN   NaN
+                2560000   4.7   NaN   NaN   NaN    7.4   NaN   NaN   NaN  16.1   NaN   NaN   NaN

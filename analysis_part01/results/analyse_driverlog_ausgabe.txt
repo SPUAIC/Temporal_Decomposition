@@ -1,0 +1,43 @@
+
+=== delta
+                                 0         1         2
+format                       delta     delta     delta
+rep                              1         2         3
+n                             8999      8999      8999
+zugeordnet                     1.0       1.0       1.0
+pre_med                     1403.0    1375.0    1383.0
+snap_med                   972.228    961.48   967.374
+rest_med                   422.619     408.3   408.627
+st_pre                      143.74   143.679   140.781
+st_snap                    131.334   130.821   128.558
+st_rest                     12.061    12.706    12.211
+r_pre_snap                   0.995     0.995     0.995
+cp_mib_anfang                0.649     0.649      0.65
+cp_mib_ende                 22.364    22.366    22.359
+cp_kib_je_commit             2.603     2.604     2.603
+snap_anfang                401.483    395.29   403.978
+snap_ende                 1509.524  1507.888   1492.26
+zehnter_snap_n                 2.0       2.0       2.0
+zehnter_jobs_n                 5.0       5.0       5.0
+sonst_jobs_n                   3.0       3.0       3.0
+zehnter_zusatz_ms_anfang   688.402   726.722   705.068
+zehnter_zusatz_ms_ende    3897.264  3861.026  3819.596
+zehnter_post_anfang         1476.5    1438.5    1448.5
+zehnter_post_ende           4748.5    4738.0    4699.0
+
+=== iceberg
+                      3        4         5
+format          iceberg  iceberg   iceberg
+rep                   1        2         3
+n                  8999     8999      8999
+zugeordnet          1.0      1.0       1.0
+rest_med          3.294    3.219     2.861
+st_rest          -0.102   -0.055    -0.046
+post_med          204.0    201.0     188.0
+bib_med         200.338  197.244   185.019
+st_post           9.727   10.233    10.497
+st_bib            9.862   10.307     10.55
+r_post_bib          1.0      1.0       1.0
+lang_post_med    1719.0   1708.0    1548.5
+lang_bib_med   1716.859  1704.94  1546.485
+lang_rest_med     3.064    3.008     2.822

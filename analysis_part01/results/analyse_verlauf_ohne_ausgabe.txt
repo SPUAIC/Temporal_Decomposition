@@ -1,0 +1,31 @@
+ format  rep fenster    n  b_min  b_max  rows_med  rows_min  append_mittel  append_median  trig_mittel  trig_median  durchsatz  anteil_append  rest_mittel
+  delta    1  anfang  500      1    500  159995.0    159995         1651.4         1504.0       1991.4       1846.5       80.3           82.9        340.0
+  delta    1    ende  500   8500   8999  159994.0    159993         3171.3         2711.0       3607.4       3145.0       44.4           87.9        436.0
+  delta    1  gesamt 8999      1   8999  159995.0    159991         2408.5         2173.0       2787.3       2557.0       57.4           86.4        378.8
+  delta    2  anfang  500      1    500  159995.0    159995         1623.1         1482.0       1948.7       1805.5       82.1           83.3        325.6
+  delta    2    ende  500   8500   8999  159994.0    159993         3148.6         2689.0       3590.0       3128.5       44.6           87.7        441.3
+  delta    2  gesamt 8999      1   8999  159995.0    159991         2387.1         2161.0       2766.0       2538.0       57.8           86.3        379.0
+  delta    3  anfang  500      1    500  159995.0    159995         1642.0         1494.0       1983.7       1837.0       80.7           82.8        341.7
+  delta    3    ende  500   8500   8999  159994.0    159993         3130.9         2662.5       3572.5       3106.5       44.8           87.6        441.6
+  delta    3  gesamt 8999      1   8999  159995.0    159991         2377.0         2151.0       2765.0       2548.0       57.9           86.0        388.0
+iceberg    1  anfang  500      1    500  159995.0    159995          582.8          551.0        916.9        882.0      174.5           63.6        334.2
+iceberg    1    ende  500   8500   8999  159994.0    159993          673.3          631.0        976.1        931.0      163.9           69.0        302.8
+iceberg    1  gesamt 8999      1   8999  159995.0    159991          625.2          584.0        933.4        890.0      171.4           67.0        308.2
+iceberg    2  anfang  500      1    500  159995.0    159995          579.5          554.0        900.5        870.5      177.7           64.4        321.0
+iceberg    2    ende  500   8500   8999  159994.0    159993          668.7          627.5        968.2        926.5      165.3           69.1        299.5
+iceberg    2  gesamt 8999      1   8999  159995.0    159991          621.4          582.0        926.1        885.0      172.8           67.1        304.7
+iceberg    3  anfang  500      1    500  159995.0    159995         1076.9          597.5       1504.4        918.5      106.4           71.6        427.5
+iceberg    3    ende  500   8500   8999  159994.0    159993          665.0          621.5        945.5        902.5      169.2           70.3        280.5
+iceberg    3  gesamt 8999      1   8999  159995.0    159991          716.1          599.0       1014.6        887.0      157.7           70.6        298.5
+
+Median der drei Laeufe (Minimum bis Maximum):
+  delta    anfang  append_mittel 1642.0 (1623.1 bis 1651.4) | append_median 1494.0 (1482.0 bis 1504.0) | trig_mittel 1983.7 (1948.7 bis 1991.4) | trig_median 1837.0 (1805.5 bis 1846.5) | durchsatz 80.7 (80.3 bis 82.1) | anteil_append 82.9 (82.8 bis 83.3) | rest_mittel 340.0 (325.6 bis 341.7)
+  delta    ende    append_mittel 3148.7 (3130.9 bis 3171.3) | append_median 2689.0 (2662.5 bis 2711.0) | trig_mittel 3590.0 (3572.5 bis 3607.4) | trig_median 3128.5 (3106.5 bis 3145.0) | durchsatz 44.6 (44.4 bis 44.8) | anteil_append 87.7 (87.6 bis 87.9) | rest_mittel 441.3 (436.0 bis 441.6)
+  delta    gesamt  append_mittel 2387.1 (2377.0 bis 2408.5) | append_median 2161.0 (2151.0 bis 2173.0) | trig_mittel 2766.0 (2765.0 bis 2787.3) | trig_median 2548.0 (2538.0 bis 2557.0) | durchsatz 57.8 (57.4 bis 57.9) | anteil_append 86.3 (86.0 bis 86.4) | rest_mittel 379.0 (378.8 bis 388.0)
+  iceberg  anfang  append_mittel 582.8 (579.5 bis 1076.9) | append_median 554.0 (551.0 bis 597.5) | trig_mittel 916.9 (900.5 bis 1504.4) | trig_median 882.0 (870.5 bis 918.5) | durchsatz 174.5 (106.4 bis 177.7) | anteil_append 64.4 (63.6 bis 71.6) | rest_mittel 334.2 (321.0 bis 427.5)
+  iceberg  ende    append_mittel 668.7 (665.0 bis 673.3) | append_median 627.5 (621.5 bis 631.0) | trig_mittel 968.2 (945.5 bis 976.1) | trig_median 926.5 (902.5 bis 931.0) | durchsatz 165.3 (163.9 bis 169.2) | anteil_append 69.1 (69.0 bis 70.3) | rest_mittel 299.5 (280.5 bis 302.8)
+  iceberg  gesamt  append_mittel 625.2 (621.4 bis 716.1) | append_median 584.0 (582.0 bis 599.0) | trig_mittel 933.4 (926.1 bis 1014.6) | trig_median 887.0 (885.0 bis 890.0) | durchsatz 171.4 (157.7 bis 172.8) | anteil_append 67.1 (67.0 bis 70.6) | rest_mittel 304.7 (298.5 bis 308.2)
+
+Rueckgang des Durchsatzes je Lauf (%):
+   delta [-44.8, -45.7, -44.5] | Median -44.8 | Append Median Zuwachs %: [80.3, 81.4, 78.2]
+   iceberg [-6.1, -7.0, 59.1] | Median -6.1 | Append Median Zuwachs %: [14.5, 13.3, 4.0]

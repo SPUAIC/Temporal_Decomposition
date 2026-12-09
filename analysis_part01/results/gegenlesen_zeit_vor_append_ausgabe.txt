@@ -1,0 +1,23 @@
+(1) SF 500, 160k: Steigung in ms je 1.000 Commits (Median der ersten und der letzten fuenf Klassen in ms)
+delta   mit  r1 | preAppend  +11.3 ( 562 ->  653) | preWrite +147.1 ( 841 -> 2090) | append +153.6 (1794 -> 3124) | tcall  +12.7 (  36 ->  141)
+delta   mit  r2 | preAppend  +12.5 ( 556 ->  673) | preWrite +147.7 ( 838 -> 2098) | append +154.5 (1802 -> 3172) | tcall  +12.4 (  37 ->  140)
+delta   mit  r3 | preAppend  +10.4 ( 570 ->  652) | preWrite +148.9 ( 817 -> 2096) | append +152.4 (1789 -> 3132) | tcall  +12.4 (  36 ->  138)
+delta   ohne r1 | preAppend  +12.0 ( 260 ->  367) | preWrite +143.4 ( 776 -> 1974) | append +144.7 (1488 -> 2678)
+delta   ohne r2 | preAppend  +14.7 ( 240 ->  364) | preWrite +143.3 ( 759 -> 1965) | append +144.6 (1456 -> 2656)
+delta   ohne r3 | preAppend  +12.4 ( 258 ->  360) | preWrite +140.2 ( 770 -> 1950) | append +138.8 (1484 -> 2644)
+iceberg mit  r1 | preAppend   -0.3 ( 526 ->  508) | preWrite   -0.1 (  16 ->   15) | append  +10.6 ( 528 ->  610) | tcall   -0.1 (  29 ->   28)
+iceberg mit  r2 | preAppend   -8.6 ( 577 ->  484) | preWrite   -0.0 (  16 ->   16) | append   +9.0 ( 536 ->  609) | tcall   -0.2 (  28 ->   27)
+iceberg mit  r3 | preAppend   +1.4 ( 510 ->  528) | preWrite   +0.0 (  15 ->   16) | append  +22.1 ( 546 ->  962) | tcall   -0.1 (  28 ->   27)
+iceberg ohne r1 | preAppend   -2.9 ( 261 ->  242) | preWrite   -0.3 (  18 ->   15) | append   +8.8 ( 542 ->  634)
+iceberg ohne r2 | preAppend   -1.8 ( 248 ->  239) | preWrite   -0.3 (  18 ->   15) | append  +10.1 ( 547 ->  629)
+iceberg ohne r3 | preAppend   -1.3 ( 241 ->  224) | preWrite   -0.3 (  17 ->   14) | append   +8.7 ( 583 ->  620)
+
+(2a) Steigung von T_preWrite in den Commits 1 bis 899, ms je 1.000 Commits, je Lauf
+  delta SF 500 mit: 175, 180, 178; Median 178
+  delta SF 500 ohne: 121, 133, 130; Median 130
+  delta SF 50 mit: 185, 206, 152; Median 185
+  delta SF 50 ohne: 91, 115, 140; Median 115
+
+(2b) Iceberg, SF 500, 160k: Median des Appends je Lauf (ms)
+  mit: 566, 576, 913
+  ohne: 584, 582, 599

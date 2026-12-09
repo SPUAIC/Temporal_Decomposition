@@ -1,0 +1,167 @@
+Batches 163350 | Laeufe 96
+
+=== 1 Verteilung des Ueberschusses (Klassen von 25 ms), Anteil der Batches in Promille, je Format und Messung
+         delta       iceberg      
+           mit  ohne     mit  ohne
+50-75    13.22  8.39    5.76  4.85
+75-100    5.48  2.41    1.71  1.34
+100-125   2.51  0.70    0.73  0.72
+125-150   1.89  0.70    0.51  0.59
+150-175   1.70  0.25    0.42  0.33
+175-200   1.29  0.25    0.22  0.43
+200-225   1.33  0.33    0.27  0.52
+225-250   1.04  0.16    0.35  0.26
+250-275   1.12  0.29    0.43  0.33
+275-300   1.35  0.16    0.17  0.46
+300-325   0.95  0.16    0.40  0.23
+325-350   1.18  0.16    0.66  0.29
+350-375   1.04  0.04    1.45  0.26
+375-400   1.64  1.68   29.77  1.44
+400-425   2.12  2.21   27.13  3.67
+425-450   1.14  0.57    1.43  0.69
+450-475   0.93  0.08    0.56  0.43
+475-500   0.91  0.00    0.27  0.36
+500-525   0.85  0.08    0.33  0.46
+525-550   0.95  0.08    0.47  0.29
+550-575   0.95  0.08    0.45  0.36
+575-600   0.75  0.00    0.42  0.36
+600-625   0.75  0.08    0.47  0.29
+625-650   0.79  0.08    0.43  0.23
+650-675   0.73  0.16    0.63  0.39
+675-700   0.71  0.12    0.58  0.52
+700-725   0.79  0.00    0.56  0.43
+725-750   0.66  0.08    0.33  0.43
+750-775   0.68  0.04    0.48  0.23
+775-800   0.83  0.00    0.71  0.56
+
+=== 2 Batches mit Ueberschuss 300 bis 500 ms: Anzahl, Anteil, Median und 10./90. Perzentil des Ueberschusses
+                 batches     n_q  anteil_pct  median    p10    p90  n_lang  anteil_lang_pct  n_200_300  n_500_600
+format  messung                                                                                                  
+delta   mit      48186.0   479.0        0.99   401.0  325.0  473.0  2313.0             4.80      233.0      171.0
+        ohne     24435.0   120.0        0.49   404.0  380.9  427.1    91.0             0.37       23.0        6.0
+iceberg mit      60198.0  3712.0        6.17   399.0  384.0  413.0  2758.0             4.58       73.0      102.0
+        ohne     30531.0   225.0        0.74   406.0  369.4  452.4   872.0             2.86       48.0       46.0
+
+=== 3 Anteil (%) je Commit-Fenster, je Format und Messung (alle Zellen, die das Fenster erreichen)
+ format messung   fenster  batches  anteil_q_pct  anteil_schreib_pct
+  delta     mit     1-100     2775          0.72               59.50
+  delta     mit   101-500     8184          0.90               64.92
+  delta     mit  501-1000     6867          0.86               58.44
+  delta     mit 1001-2000     9120          1.13               64.22
+  delta     mit 2001-4500    10440          1.13               65.50
+  delta     mit 4501-9000    10800          0.97               67.21
+  delta    ohne     1-100      855          1.05               23.63
+  delta    ohne   101-500     2220          0.54                6.71
+  delta    ohne  501-1000     2160          0.32                2.82
+  delta    ohne 1001-2000     2400          0.38                2.96
+  delta    ohne 2001-4500     6000          0.68                3.02
+  delta    ohne 4501-9000    10800          0.39                3.04
+iceberg     mit     1-100     3465          0.49               30.33
+iceberg     mit   101-500    10221          0.94               30.95
+iceberg     mit  501-1000     8577          2.77               28.13
+iceberg     mit 1001-2000    11397          5.80               21.08
+iceberg     mit 2001-4500    13041         11.49               30.50
+iceberg     mit 4501-9000    13497          8.90               20.20
+iceberg    ohne     1-100     1065          1.41               22.07
+iceberg    ohne   101-500     2772          1.15               11.65
+iceberg    ohne  501-1000     2697          0.63                9.12
+iceberg    ohne 1001-2000     3000          0.17                8.83
+iceberg    ohne 2001-4500     7500          0.41                5.11
+iceberg    ohne 4501-9000    13497          0.93                6.61
+
+=== 4 Zusammentreffen mit verzoegerter Schreib-Task im selben Micro-Batch: Anteil q (%) mit und ohne
+                               size  mean
+format  messung schreib_verz             
+delta   mit     False         17255  1.04
+                True          30931  0.97
+        ohne    False         23443  0.48
+                True            992  0.81
+iceberg mit     False         44464  4.84
+                True          15734  9.91
+        ohne    False         28187  0.70
+                True           2344  1.19
+
+=== 5 Je Lauf (SF 500, 160k): Anteil q je Fenster, Median und Mittel der Zeit nach dem Write am Anfang und am Ende
+delta mit 1 20260912 | q % Anfang 0.2 Ende 0.2 | Median 227 -> 218 | Mittel ohne lange 232 -> 223 | Mittel alle 232 -> 223
+delta mit 2 20260927 | q % Anfang 1.0 Ende 2.2 | Median 227 -> 220 | Mittel ohne lange 234 -> 271 | Mittel alle 381 -> 537
+delta mit 3 20260926 | q % Anfang 0.8 Ende 0.8 | Median 223 -> 213 | Mittel ohne lange 230 -> 219 | Mittel alle 436 -> 345
+delta ohne 1 20261129 | q % Anfang 0.0 Ende 0.2 | Median 218 -> 201 | Mittel ohne lange 224 -> 204 | Mittel alle 225 -> 204
+delta ohne 2 20261129 | q % Anfang 0.5 Ende 0.5 | Median 207 -> 201 | Mittel ohne lange 213 -> 205 | Mittel alle 213 -> 205
+delta ohne 3 20261130 | q % Anfang 0.2 Ende 0.2 | Median 218 -> 203 | Mittel ohne lange 224 -> 206 | Mittel alle 224 -> 206
+iceberg mit 1  | q % Anfang 0.0 Ende 1.0 | Median 156 -> 247 | Mittel ohne lange 157 -> 253 | Mittel alle 165 -> 607
+iceberg mit 2  | q % Anfang 0.2 Ende 0.8 | Median 159 -> 248 | Mittel ohne lange 161 -> 253 | Mittel alle 580 -> 271
+iceberg mit 3  | q % Anfang 3.6 Ende 25.0 | Median 138 -> 234 | Mittel ohne lange 153 -> 341 | Mittel alle 161 -> 645
+iceberg ohne 1 20261130 | q % Anfang 0.0 Ende 0.8 | Median 163 -> 246 | Mittel ohne lange 166 -> 253 | Mittel alle 173 -> 271
+iceberg ohne 2 20261130 | q % Anfang 0.0 Ende 0.6 | Median 159 -> 244 | Mittel ohne lange 161 -> 250 | Mittel alle 168 -> 268
+iceberg ohne 3 20261202 | q % Anfang 0.8 Ende 1.0 | Median 154 -> 235 | Mittel ohne lange 159 -> 240 | Mittel alle 424 -> 259
+
+=== 6 Je Lauf: Anteil q (%), Iceberg, nach Datum
+ format messung  sf    mopt  rep    datum  batches  anteil_q_pct  anteil_schreib_pct
+iceberg     mit  50  160000    1               899          0.00                2.45
+iceberg     mit 200  160000    3              3599         14.70               41.01
+iceberg     mit 200  640000    1               899          3.11               85.87
+iceberg     mit 200  640000    2               899          3.23               84.76
+iceberg     mit 200 2560000    1               223          1.35               88.34
+iceberg     mit 200 2560000    2               223          0.90               87.89
+iceberg     mit 200 2560000    3               223          0.45               52.91
+iceberg     mit 500  160000    1              8999          0.63                3.64
+iceberg     mit 500  160000    2              8999          0.97                4.54
+iceberg     mit 500  160000    3              8999         20.58               52.16
+iceberg     mit 500  640000    1              2248          0.36               18.86
+iceberg     mit 500  640000    2              2248          0.49               15.97
+iceberg     mit 500  640000    3              2248          0.40               16.77
+iceberg     mit 500 2560000    1               561          0.00               46.52
+iceberg     mit 500 2560000    2               561          0.00               51.52
+iceberg     mit 500 2560000    3               561          0.18               45.45
+iceberg     mit 200  160000    2              3599         14.28               44.57
+iceberg     mit 200  160000    1              3599         14.17               41.59
+iceberg     mit 200  640000    3               899          4.00               84.87
+iceberg     mit 100 2560000    2               111          0.00               54.95
+iceberg     mit  50  160000    2               899          0.11                2.11
+iceberg     mit  50  160000    3               899          0.11                4.12
+iceberg     mit 100 2560000    3               111          0.00               50.45
+iceberg     mit  50  640000    2               224          0.00               13.84
+iceberg     mit  50  640000    3               224          0.00               11.61
+iceberg     mit  50 2560000    1                55          0.00               45.45
+iceberg     mit  50 2560000    2                55          0.00               45.45
+iceberg     mit  50 2560000    3                55          0.00               50.91
+iceberg     mit  50  640000    1               224          0.45               11.16
+iceberg     mit 100  160000    2              1799          0.06                4.00
+iceberg     mit 100  160000    3              1799          0.83                6.34
+iceberg     mit 100  640000    1               449          2.45               29.62
+iceberg     mit 100  160000    1              1799          0.06                4.61
+iceberg     mit 100  640000    2               449          0.00               16.26
+iceberg     mit 100  640000    3               449          0.00               14.48
+iceberg     mit 100 2560000    1               111          3.60               52.25
+iceberg    ohne  50  160000    2 20261122      899          1.89                7.79
+iceberg    ohne  50  160000    3 20261122      899          1.56               11.57
+iceberg    ohne  50  160000    1 20261122      899          1.45               13.46
+iceberg    ohne  50  640000    1 20261123      224          0.45               25.00
+iceberg    ohne  50  640000    2 20261123      224          2.68               29.02
+iceberg    ohne  50  640000    3 20261123      224          2.23               19.20
+iceberg    ohne  50 2560000    1 20261123       55          3.64               78.18
+iceberg    ohne  50 2560000    2 20261124       55          0.00               41.82
+iceberg    ohne  50 2560000    3 20261124       55          0.00               49.09
+iceberg    ohne 500  160000    2 20261130     8999          0.51                3.11
+iceberg    ohne 500  160000    1 20261130     8999          0.58                3.11
+iceberg    ohne 500  160000    3 20261202     8999          0.77               13.69
+
+=== 7 Iceberg, Laeufe mit Anteil q ab 3 %: Anteil q je Drittel des Laufs und Zusammentreffen im selben Micro-Batch
+mit 100 2560000 1 | n 111 | q % je Drittel: 2.7 / 8.1 / 0.0 | P(q | Schreib-Task verzoegert) 6.9  P(q | nicht) 0.0
+mit 200 160000 1 | n 3599 | q % je Drittel: 5.3 / 15.5 / 21.8 | P(q | Schreib-Task verzoegert) 13.1  P(q | nicht) 14.9
+mit 200 160000 2 | n 3599 | q % je Drittel: 5.9 / 15.2 / 21.7 | P(q | Schreib-Task verzoegert) 12.3  P(q | nicht) 15.9
+mit 200 160000 3 | n 3599 | q % je Drittel: 8.7 / 15.9 / 19.5 | P(q | Schreib-Task verzoegert) 13.3  P(q | nicht) 15.6
+mit 200 640000 1 | n 899 | q % je Drittel: 1.0 / 2.0 / 6.3 | P(q | Schreib-Task verzoegert) 3.2  P(q | nicht) 2.4
+mit 200 640000 2 | n 899 | q % je Drittel: 0.7 / 2.7 / 6.3 | P(q | Schreib-Task verzoegert) 3.4  P(q | nicht) 2.2
+mit 200 640000 3 | n 899 | q % je Drittel: 2.3 / 4.0 / 5.7 | P(q | Schreib-Task verzoegert) 4.1  P(q | nicht) 3.7
+mit 500 160000 3 | n 8999 | q % je Drittel: 14.0 / 23.9 / 23.8 | P(q | Schreib-Task verzoegert) 18.2  P(q | nicht) 23.2
+ohne 50 2560000 1 | n 55 | q % je Drittel: 0.0 / 5.6 / 5.3 | P(q | Schreib-Task verzoegert) 4.7  P(q | nicht) 0.0
+    Iceberg mit Messung: Laeufe mit Anteil ab 10 %: [(200, 160000, 1), (200, 160000, 2), (200, 160000, 3), (500, 160000, 3)] | q-Batches dort 3405 von 3712
+
+=== 8 SF 500, 160k, Iceberg: Steigung der Zeit nach dem Write (ms je 1000 Commits) auf Klassenmedianen und auf Klassenmitteln (ohne Ueberschuss > 500 ms)
+    mit 1 Median 10.6 | Mittel 11.6
+    mit 2 Median 10.5 | Mittel 10.8
+    mit 3 Median 11.1 | Mittel 19.7
+    ohne 1 Median 9.6 | Mittel 10.3
+    ohne 2 Median 10.2 | Mittel 10.9
+    ohne 3 Median 10.6 | Mittel 11.1

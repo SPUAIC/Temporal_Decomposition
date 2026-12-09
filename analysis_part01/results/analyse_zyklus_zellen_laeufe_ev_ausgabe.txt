@@ -1,0 +1,44 @@
+Laeufe 36 | Micro-Batches 60198 | Kontrolle gepoolt gegen rq2_zyklus_zellen_ev.csv, groesste Abweichung: 0.0
+
+=== Tabelle 7 neu: Median ueber die SF der Zellenwerte (Spanne ueber die SF); Spalten Positionen 1 bis 8 | Position 9 | (Position 0, nur im Text)
+  160k   TpreWrite   1,030 (845–1,524) | 1,042 (837–1,528) | (1,191 (981–1,684))
+  160k   TpostWrite  213 (206–219) | 2,261 (1,696–3,774) | (234 (225–241))
+  160k   Tappend     1,944 (1,548–2,507) | 3,984 (3,061–6,055) | (2,100 (1,704–2,681))
+  640k   TpreWrite   840 (779–986) | 844 (787–1,000) | (983 (908–1,133))
+  640k   TpostWrite  227 (221–232) | 1,778 (1,583–2,210) | (246 (241–252))
+  640k   Tappend     2,600 (2,480–2,741) | 4,200 (3,795–4,757) | (2,744 (2,610–2,910))
+  2.56M  TpreWrite   794 (740–832) | 777 (727–833) | (943 (926–965))
+  2.56M  TpostWrite  242 (233–253) | 1,663 (1,535–2,465) | (264 (251–311))
+  2.56M  Tappend     5,151 (4,960–6,054) | 6,638 (6,315–9,680) | (5,293 (5,107–6,104))
+
+=== 4.3.2, Saetze zu Position 9 (Zellenwerte neu)
+  TpostWrite Position 9: 1.5 bis 3.8 s | Positionen 1-8: 0.21 bis 0.25 s
+  Tappend Position 9 / Positionen 1-8 bei 160000: 1.98 bis 2.42 (unrund 1.977 bis 2.415)
+  Tappend Position 9 / Positionen 1-8 bei 640000: 1.53 bis 1.74 (unrund 1.530 bis 1.736)
+  Tappend Position 9 / Positionen 1-8 bei 2560000: 1.27 bis 1.60 (unrund 1.273 bis 1.599)
+
+=== Position 0 minus Positionen 1-8 (Zellenwerte neu, ms)
+             preWrite  postWrite  append
+mopt    sf                              
+160000  50      136.0       18.0   156.0
+        100     179.0       19.0   148.0
+        200     142.0       22.0   164.0
+        500     160.0       23.0   174.0
+640000  50      128.5       19.5   129.5
+        100     137.0       19.5   116.5
+        200     148.0       18.0   171.0
+        500     147.0       21.0   169.0
+2560000 50      206.0       23.0   147.0
+        100     141.0       58.0    50.0
+        200     136.5       22.5   131.0
+        500     133.0       18.0   154.5
+  TpreWrite 129 bis 206 | TpostWrite 18 bis 58 | Tappend 50 bis 174
+
+=== Tabelle 8 neu (Median der Laufmediane aus tabelle8_laeufe.csv), kaufmaennisch gerundet
+  1-50       Zellen 12 | Iceberg 335–385        | Delta Lake 264–284 (one cell 326)
+  150-220    Zellen 10 | Iceberg 345–358        | Delta Lake 254–281
+  800-899    Zellen  6 | Iceberg 505–518        | Delta Lake 313–346
+  1700-1799  Zellen  4 | Iceberg 670–715        | Delta Lake 402–444
+  3400-3599  Zellen  2 | Iceberg 1,050–1,051    | Delta Lake 592–602
+  8500-8999  Zellen  1 | Iceberg 1,806          | Delta Lake 1,027
+  groesste Spanne ab 150 Commits: 10.6 % | erstes Fenster: Iceberg 15.1 %, Delta ohne die Ausnahme 7.6 %

@@ -1,0 +1,3 @@
+Auffaellig (Anteil > 5 % oder Mittel/Median > 1,15), Iceberg ohne Commits mit Zusammenfuehrung: 31 von 96 Laeufen {('mit', 'delta'): 12, ('mit', 'iceberg'): 10, ('ohne', 'delta'): 1, ('ohne', 'iceberg'): 8}
+Laeufe mit anderer Einstufung als in laeufe_gestoert.csv: 0
+Iceberg-Laeufe, in denen die Position der Zusammenfuehrung erkannt wurde: 34 von 48

@@ -1,0 +1,37 @@
+ format    mopt messung  rep    datum   n  anteil
+  delta  160000     mit    1 20261022 899    37.0
+  delta  160000     mit    2 20261125 899     2.9
+  delta  160000     mit    3 20261125 899     3.8
+  delta  160000    ohne    1 20261124 899    10.5
+  delta  160000    ohne    2 20261124 899     4.0
+  delta  160000    ohne    3 20261124 899     4.4
+  delta  640000     mit    1 20261024 224    76.8
+  delta  640000     mit    2 20261024 224    77.2
+  delta  640000     mit    3 20261024 224    77.7
+  delta  640000    ohne    1 20261124 224    17.9
+  delta  640000    ohne    2 20261125 224    19.6
+  delta  640000    ohne    3 20261125 224    20.5
+  delta 2560000     mit    1 20261024  55    83.6
+  delta 2560000     mit    2 20261024  55    87.3
+  delta 2560000     mit    3 20261024  55    87.3
+  delta 2560000    ohne    1 20261125  55    65.5
+  delta 2560000    ohne    2 20261125  55    90.9
+  delta 2560000    ohne    3 20261125  55    74.5
+iceberg  160000     mit    1 20261121 899     2.4
+iceberg  160000     mit    2 20261121 899     2.1
+iceberg  160000     mit    3 20261121 899     4.1
+iceberg  160000    ohne    1 20261122 899    13.5
+iceberg  160000    ohne    2 20261122 899     7.8
+iceberg  160000    ohne    3 20261122 899    11.6
+iceberg  640000     mit    1 20261122 224    11.2
+iceberg  640000     mit    2 20261122 224    13.8
+iceberg  640000     mit    3 20261122 224    11.6
+iceberg  640000    ohne    1 20261123 224    25.0
+iceberg  640000    ohne    2 20261123 224    29.0
+iceberg  640000    ohne    3 20261123 224    19.2
+iceberg 2560000     mit    1 20261122  55    45.5
+iceberg 2560000     mit    2 20261122  55    45.5
+iceberg 2560000     mit    3 20261122  55    50.9
+iceberg 2560000    ohne    1 20261123  55    78.2
+iceberg 2560000    ohne    2 20261124  55    41.8
+iceberg 2560000    ohne    3 20261124  55    49.1

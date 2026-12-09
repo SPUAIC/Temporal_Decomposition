@@ -1,0 +1,82 @@
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 01 no metrics
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 02 no metrics
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 03 no metrics
+
+================ Variante: alle
+  delta   s = 144.6 (138.8 bis 144.7) ms je 1000 Commits | T0 aus SF 50: {160000: 1426, 640000: 2154, 2560000: 4993} | T0 aus der Anpassung bei SF 500 / 160k: 1428 (1414 bis 1433)
+  iceberg s = 9.4 (8.8 bis 10.1) ms je 1000 Commits | T0 aus SF 50: {160000: 534, 640000: 1222, 2560000: 3715} | T0 aus der Anpassung bei SF 500 / 160k: 542 (532 bis 556)
+
+================ Variante: ohne_verz
+  delta   s = 144.3 (138.6 bis 144.5) ms je 1000 Commits | T0 aus SF 50: {160000: 1420, 640000: 2130, 2560000: 4747} | T0 aus der Anpassung bei SF 500 / 160k: 1425 (1411 bis 1430)
+  iceberg s = 9.8 (8.9 bis 10.1) ms je 1000 Commits | T0 aus SF 50: {160000: 526, 640000: 1193, 2560000: 3558} | T0 aus der Anpassung bei SF 500 / 160k: 537 (530 bis 539)
+
+-- Pruefung, Variante alle
+ format messung  sf    mopt  abw  abw_min  abw_max             pruefung
+  delta     mit  50  160000  3.5      2.0      7.7          mit Messung
+  delta     mit  50  640000 14.1     14.1     14.3          mit Messung
+  delta     mit  50 2560000 -1.3     -1.4      0.3          mit Messung
+  delta     mit 100  160000 15.7     10.9     30.4          mit Messung
+  delta     mit 100  640000 17.2     16.4     45.8          mit Messung
+  delta     mit 100 2560000 20.0     10.4     47.9          mit Messung
+  delta     mit 200  160000 24.4     22.9     25.1          mit Messung
+  delta     mit 200  640000 16.6     16.3     17.8          mit Messung
+  delta     mit 200 2560000  2.4      1.7      3.0          mit Messung
+  delta     mit 500  160000 19.0     18.6     20.2          mit Messung
+  delta     mit 500  640000 17.0     16.2     17.7          mit Messung
+  delta     mit 500 2560000  3.0      3.0      3.7          mit Messung
+  delta    ohne 500  160000 -0.6     -1.0      0.1 ohne Messung, SF 500
+iceberg     mit  50  160000 -1.3     -2.4      1.2          mit Messung
+iceberg     mit  50  640000 -3.8     -5.1     -3.2          mit Messung
+iceberg     mit  50 2560000 -3.8     -4.3     -3.3          mit Messung
+iceberg     mit 100  160000 -2.3     -3.2     -1.3          mit Messung
+iceberg     mit 100  640000 -3.9     -4.5      9.9          mit Messung
+iceberg     mit 100 2560000 -3.5     -3.8     93.5          mit Messung
+iceberg     mit 200  160000 55.9     54.7     57.5          mit Messung
+iceberg     mit 200  640000 22.0     21.7     22.3          mit Messung
+iceberg     mit 200 2560000  2.3     -3.6      2.4          mit Messung
+iceberg     mit 500  160000 -2.0     -2.7     58.4          mit Messung
+iceberg     mit 500  640000 -5.6     -5.6     -4.2          mit Messung
+iceberg     mit 500 2560000 -4.3     -4.3     -3.5          mit Messung
+iceberg    ohne 500  160000  0.9     -0.1      2.7 ohne Messung, SF 500
+   delta: ohne Messung SF 500/160k -0.6 % | mit Messung: 4 von 12 innerhalb ±6 %, Spanne -1.3 bis 24.4 %, ueber 10 %: [[50.0, 640000.0, 14.0], [100.0, 160000.0, 16.0], [100.0, 640000.0, 17.0], [100.0, 2560000.0, 20.0], [200.0, 160000.0, 24.0], [200.0, 640000.0, 17.0], [500.0, 160000.0, 19.0], [500.0, 640000.0, 17.0]]
+   iceberg: ohne Messung SF 500/160k 0.9 % | mit Messung: 10 von 12 innerhalb ±6 %, Spanne -5.6 bis 55.9 %, ueber 10 %: [[200.0, 160000.0, 56.0], [200.0, 640000.0, 22.0]]
+
+-- Pruefung, Variante ohne_verz
+ format messung  sf    mopt  abw  abw_min  abw_max             pruefung
+  delta     mit  50  160000  2.4     -1.0      3.8          mit Messung
+  delta     mit  50  640000  0.6     -0.5      1.7          mit Messung
+  delta     mit  50 2560000  0.3     -0.9      1.9          mit Messung
+  delta     mit 100  160000  0.6     -0.2     10.4          mit Messung
+  delta     mit 100  640000  9.5      5.7     23.8          mit Messung
+  delta     mit 100 2560000 54.6     19.7     60.4          mit Messung
+  delta     mit 200  160000  6.2      5.6      9.1          mit Messung
+  delta     mit 200  640000  4.5      4.4      6.5          mit Messung
+  delta     mit 200 2560000  3.1      0.4      3.6          mit Messung
+  delta     mit 500  160000  4.7      4.1      4.7          mit Messung
+  delta     mit 500  640000  9.9      9.1     14.0          mit Messung
+  delta     mit 500 2560000  6.6      4.5      7.2          mit Messung
+  delta    ohne 500  160000 -0.4     -0.7      0.3 ohne Messung, SF 500
+iceberg     mit  50  160000 -0.2     -1.4      2.5          mit Messung
+iceberg     mit  50  640000 -2.3     -3.3     -1.8          mit Messung
+iceberg     mit  50 2560000 -2.1     -2.2     -1.9          mit Messung
+iceberg     mit 100  160000 -1.1     -2.0     -0.2          mit Messung
+iceberg     mit 100  640000 -2.7     -3.0      2.3          mit Messung
+iceberg     mit 100 2560000 -1.9     -2.6     79.0          mit Messung
+iceberg     mit 200  160000 -6.7     -7.8     -6.1          mit Messung
+iceberg     mit 200  640000 -4.2     -4.9      0.3          mit Messung
+iceberg     mit 200 2560000 -1.7     -2.2     -0.9          mit Messung
+iceberg     mit 500  160000 -2.1     -4.2     -1.3          mit Messung
+iceberg     mit 500  640000 -4.5     -4.9     -3.6          mit Messung
+iceberg     mit 500 2560000 -2.1     -2.5     -1.6          mit Messung
+iceberg    ohne 500  160000  1.4      0.6      1.5 ohne Messung, SF 500
+   delta: ohne Messung SF 500/160k -0.4 % | mit Messung: 7 von 12 innerhalb ±6 %, Spanne 0.3 bis 54.6 %, ueber 10 %: [[100.0, 2560000.0, 55.0]]
+   iceberg: ohne Messung SF 500/160k 1.4 % | mit Messung: 11 von 12 innerhalb ±6 %, Spanne -6.7 bis -0.2 %, ueber 10 %: []
+
+=== Mittel ueber alle Micro-Batches, Referenzlaeufe SF 500 / 160k: beobachtet am Anfang und Ende (je Lauf, dann Median) und Verhaeltnis Mittel aller zu Mittel der regulaeren
+   delta Append Mittel 1642 -> 3149 ms | Trigger Mittel 1984 -> 3590 ms | alle/regulaer 1.143 (1.142 bis 1.143) | Durchsatz 80.7 -> 44.6 Tsd./s | Append Median 1494 -> 2689
+   iceberg Append Mittel 583 -> 669 ms | Trigger Mittel 917 -> 968 ms | alle/regulaer 1.034 (1.033 bis 1.072) | Durchsatz 174.5 -> 165.3 Tsd./s | Append Median 554 -> 628
+
+=== Mittel aus der Beziehung, Delta, Referenzlaeufe SF 500 / 160k: T0 + s*c + (Mehrzeit Position 9 + Position 0) / 10 + Anteil verzoegerter Schreib-Tasks * ihre Mehrzeit
+   Position 9: 1165 + 394 * c | Position 0: 47 | verzoegert: Anteil 0.030, Mehrzeit 331 ms
+   c = 0.25 Tsd. Commits: regulaer 1456 ms, Mittel aus der Beziehung 1595 ms
+   c = 8.75 Tsd. Commits: regulaer 2682 ms, Mittel aus der Beziehung 3156 ms

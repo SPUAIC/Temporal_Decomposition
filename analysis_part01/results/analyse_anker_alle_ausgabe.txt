@@ -1,0 +1,59 @@
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 01 no metrics
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 02 no metrics
+Hinweis: Ordner ohne Event Log uebergangen: repeat sf500 mopt 640 03 no metrics
+Laeufe 72 | ausgewertete Micro-Batches 120396 | mit Ankern aus beiden Quellen 120396 | Reihenfolge der Event-Log-Anker verletzt 0
+
+=== 1 Write-Stage (A1, A2): Micro-Batches mit Unterschied und groesster Betrag (ms), alle Laeufe
+         laeufe  batches  d1_ungleich  d1_maxabs  d2_ungleich  d2_maxabs
+format                                                                  
+delta        36    60198            0        0.0            0        0.0
+iceberg      36    60198            0        0.0            0        0.0
+
+=== 2 Ende des Appends (A3): Median je Lauf, 5. und 95. Perzentil, groesster Betrag, Micro-Batches ueber 5 und ueber 10 ms
+         median_min  median_max  p05_min  p95_max  maxabs  ueber5  ueber10  batches
+format                                                                             
+delta           0.0         0.0     -1.0      0.0    10.0      28        0    60198
+iceberg         0.0         0.0     -1.0      0.0    10.0       6        0    60198
+
+=== 3 Beginn des Appends (A0): Versatz je Zelle (Median der drei Laeufe): Median, Anfang und Ende des Laufs, Steigung je 1000 Commits (Spanne der Laeufe)
+ format  sf    mopt  commits  median  lauf_min  lauf_max  anfang  ende  steigung  st_min  st_max  p05   p95
+  delta  50  160000      899    35.0      33.0      37.0    39.0  35.0       2.8    -0.2     5.5 29.0  46.0
+  delta  50  640000      224    37.0      37.0      38.0    48.0  36.0       NaN     NaN     NaN 32.0  51.0
+  delta  50 2560000       55    45.0      44.0      45.0    57.0  38.0       NaN     NaN     NaN 37.7  69.9
+  delta 100  160000     1799    38.0      37.0      40.0    32.0  47.0       9.0     9.0    11.5 29.0  53.0
+  delta 100  640000      449    36.0      36.0      36.0    45.0  36.0      -5.0    -6.0    -4.0 32.0  51.0
+  delta 100 2560000      111    40.0      38.0      41.0    56.0  36.0       NaN     NaN     NaN 33.0  59.5
+  delta 200  160000     3599    53.0      51.0      54.0    36.0  71.0      11.3    11.1    11.8 35.0  75.0
+  delta 200  640000      899    38.0      38.0      39.0    42.0  41.0       2.3     1.5     3.0 34.0  52.0
+  delta 200 2560000      223    38.0      38.0      39.0    51.5  36.0       NaN     NaN     NaN 34.0  57.5
+  delta 500  160000     8999    86.0      85.0      88.0    38.0 138.0      12.4    12.3    12.7 38.0 140.0
+  delta 500  640000     2248    45.0      45.0      47.0    37.5  57.0       9.7     9.6    10.2 35.0  61.0
+  delta 500 2560000      561    38.0      38.0      38.0    46.5  38.5      -4.9    -5.7    -4.4 34.0  54.0
+iceberg  50  160000      899    28.0      28.0      28.0    31.0  27.0      -2.8    -3.8    -2.5 24.0  37.0
+iceberg  50  640000      224    30.0      30.0      30.0    36.0  29.0       NaN     NaN     NaN 26.0  40.8
+iceberg  50 2560000       55    34.0      33.0      34.0    48.0  30.0       NaN     NaN     NaN 30.0  51.3
+iceberg 100  160000     1799    27.0      26.0      27.0    29.0  26.0      -1.3    -1.3    -1.0 23.0  35.0
+iceberg 100  640000      449    30.0      29.0      30.0    33.0  28.0      -7.0    -9.5    -5.0 26.0  46.0
+iceberg 100 2560000      111    33.0      31.0      44.0    44.0  32.0       NaN     NaN     NaN 29.0  49.0
+iceberg 200  160000     3599    27.0      27.0      27.0    28.0  27.0      -0.3    -0.3    -0.1 23.0  35.0
+iceberg 200  640000      899    28.0      28.0      29.0    32.0  28.0      -3.2    -3.5    -2.2 24.0  39.0
+iceberg 200 2560000      223    29.0      29.0      31.0    36.5  28.0       NaN     NaN     NaN 27.0  48.9
+iceberg 500  160000     8999    27.0      27.0      28.0    28.0  27.0      -0.1    -0.2    -0.1 24.0  34.0
+iceberg 500  640000     2248    29.0      28.0      29.0    31.0  29.0      -0.8    -0.9    -0.7 25.0  39.0
+iceberg 500 2560000      561    29.0      28.0      30.0    33.0  29.0      -3.1    -3.3    -2.0 27.0  42.0
+
+=== 4 Spannen ueber alle Zellen
+         median_min  median_max  anfang_min  anfang_max  ende_max
+format                                                           
+delta          35.0        86.0        32.0        57.0     138.0
+iceberg        27.0        34.0        28.0        48.0      32.0
+Steigung in den Zellen mit mindestens 1.700 Commits:
+ format  sf   mopt  commits  anfang  ende  steigung  st_min  st_max
+  delta 100 160000     1799    32.0  47.0       9.0     9.0    11.5
+  delta 200 160000     3599    36.0  71.0      11.3    11.1    11.8
+  delta 500 160000     8999    38.0 138.0      12.4    12.3    12.7
+  delta 500 640000     2248    37.5  57.0       9.7     9.6    10.2
+iceberg 100 160000     1799    29.0  26.0      -1.3    -1.3    -1.0
+iceberg 200 160000     3599    28.0  27.0      -0.3    -0.3    -0.1
+iceberg 500 160000     8999    28.0  27.0      -0.1    -0.2    -0.1
+iceberg 500 640000     2248    31.0  29.0      -0.8    -0.9    -0.7

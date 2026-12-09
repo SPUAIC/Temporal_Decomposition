@@ -1,0 +1,19 @@
+ sf gruppe  rep  b_1_900  klassen
+ 50    mit    1    184.8        9
+ 50    mit    2    206.2        9
+ 50    mit    3    151.5        9
+ 50   ohne    1     90.9        9
+ 50   ohne    2    115.3        9
+ 50   ohne    3    140.2        9
+500    mit    1    174.6        9
+500    mit    2    179.8        9
+500    mit    3    177.5        9
+500   ohne    1    120.8        9
+500   ohne    2    133.0        9
+500   ohne    3    129.6        9
+            median    min    max
+sf  gruppe                      
+50  mit      184.8  151.5  206.2
+    ohne     115.3   90.9  140.2
+500 mit      177.5  174.6  179.8
+    ohne     129.6  120.8  133.0
