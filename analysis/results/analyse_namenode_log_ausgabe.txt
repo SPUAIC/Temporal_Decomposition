@@ -1,0 +1,49 @@
+Teil 1. Log: iceberg_sf500_mopt160k_rep03_namenode_20261116_0443-2240_UTC.log.gz | Zeilen 635458 | von 2026-11-16 04:43:57,804 bis 2026-11-16 22:37:05,682 (UTC)
+Abgelehnte Abschluesse: 11644 | alle mit "COMMITTED but not COMPLETE(numNodes= 0 < minimum = 1)" | jede Datei genau einmal abgelehnt
+                                    abgelehnt  abgeschlossene_dateien  anteil_pct
+art                                                                              
+Checkpoint von Spark                       66                   18004        0.37
+Metriktabelle der internen Messung       2301                   45090        5.10
+Zieltabelle, Datendatei                  7255                  108012        6.72
+Zieltabelle, Metadaten                   2022                   36127        5.60
+Replikate je Zuteilung eines Blocks (Zeilen "BLOCK* allocate"): {2: 207433} | Zuteilungen 207433
+Zeit von der Ablehnung bis zum Abschluss derselben Datei (ms):
+                                     count   mean   std    min     1%    50%    99%     max
+art                                                                                        
+Checkpoint von Spark                  66.0  401.1   0.4  400.0  400.0  401.0  402.0   402.0
+Metriktabelle der internen Messung  2301.0  401.8  16.6  400.0  401.0  401.0  402.0  1074.0
+Zieltabelle, Datendatei             7255.0  402.1  21.3  400.0  401.0  402.0  403.0  2122.0
+Zieltabelle, Metadaten              2022.0  401.6  11.3  400.0  400.0  401.0  402.0   824.0
+Zieltabelle (Daten und Metadaten): 9264 von 9277 zwischen 400 und 449 ms; Median 402 ms; 1. bis 99. Perzentil 401 bis 403 ms; ausserhalb: [453, 453, 486, 523, 557, 577, 596, 605, 617, 620, 771, 824, 2122]
+Zieltabelle und Checkpoint: 9330 von 9343 zwischen 400 und 449 ms
+
+Teil 2. Zuordnung: 108012 Datendateien, je Micro-Batch 12, jede im Zeitfenster der Schreib-Stufe ihres Micro-Batches; Partitionsindex aus dem Dateinamen -> Schreib-Task
+Abschluss abgelehnt   False  True     All
+Task verzoegert                          
+False                100337   292  100629
+True                    399  6960    7359
+All                  100736  7252  107988
+Schreib-Tasks 107988 | verzoegert 7359 (6.81 %) | mit abgelehntem Abschluss 7252 (6.72 %) | von den verzoegerten mit abgelehntem Abschluss 94.6 % | von denen mit abgelehntem Abschluss verzoegert 96.0 %
+Dauer der Task ueber dem Median des Micro-Batches (ms), mit abgelehntem Abschluss: Median 404, 5. bis 95. Perzentil 314 bis 525 | ohne: Median -0, 5. bis 95. Perzentil -39 bis 37
+
+Teil 3. Micro-Batches (Regel des Artikels: maxw - medw > 250 ms)
+Abschluss einer Datendatei abgelehnt  False  True   All
+Schreib-Task verzoegert                                
+False                                  4203   102  4305
+True                                     52  4642  4694
+All                                    4255  4744  8999
+Micro-Batches 8999 | mit verzoegerter Schreib-Task 4694 (52.16 %) | mit abgelehntem Abschluss einer Datendatei 4744 | von den ersten haben einen abgelehnten Abschluss 98.9 % | umgekehrt 97.8 %
+
+Teil 4. Commit (Zeit nach dem Write 300 bis 500 ms ueber dem laufenden Median = q; ueber 500 ms = lang) gegen die Zahl abgelehnter Abschluesse von Metadaten-Dateien im Micro-Batch
+abgelehnte Abschluesse     0     1   2   All
+q                                           
+False                   6963   171  13  7147
+True                      29  1822   1  1852
+All                     6992  1993  14  8999
+abgelehnte Abschluesse     0     1   2   All
+lang                                        
+False                   6469  1849   1  8319
+True                     523   144  13   680
+All                     6992  1993  14  8999
+Commits mit q 1852 (20.58 %) | davon mit abgelehntem Abschluss einer Metadaten-Datei 1823 (98.4 %) | Micro-Batches mit genau einem abgelehnten Abschluss 1993, davon q 91.4 %
+Zeit nach dem Write ueber dem laufenden Median (ms) nach Zahl abgelehnter Abschluesse: 0: Median -4 (10. bis 90. Perzentil -21 bis 43; n 6992); 1: Median 397 (10. bis 90. Perzentil 380 bis 425; n 1993); 2: Median 792 (10. bis 90. Perzentil 774 bis 806; n 14)

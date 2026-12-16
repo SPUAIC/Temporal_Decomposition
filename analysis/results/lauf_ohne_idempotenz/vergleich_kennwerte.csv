@@ -1,0 +1,123 @@
+gruppe,groesse,ohne_optionen,mit_optionen_median,mit_optionen_min,mit_optionen_max
+"Positionen 1-8, Median, Fenster 1-899",append,815.0,1500.5,1488.0,1508.0
+"Positionen 1-8, Median, Fenster 1-899",preWrite,82.0,796.0,792.0,803.0
+"Positionen 1-8, Median, Fenster 1-899",physWrite,503.5,481.0,480.0,482.0
+"Positionen 1-8, Median, Fenster 1-899",postWrite,221.0,212.0,203.0,213.0
+"Positionen 1-8, Median, Fenster 1-899",jobs_pre,0.0,427.0,425.0,430.5
+"Positionen 1-8, Median, Fenster 1-899",D_app,223.0,505.0,494.0,512.0
+"Positionen 1-8, Median, Fenster 1-899",preAppend,269.0,257.0,244.0,261.0
+"Positionen 1-8, Median, Fenster 1-899",trig,1156.0,1824.0,1792.0,1826.0
+"Positionen 1-8, Median, Fenster 900-2999",append,778.0,1708.0,1700.0,1708.0
+"Positionen 1-8, Median, Fenster 900-2999",preWrite,95.0,1012.0,1008.0,1018.0
+"Positionen 1-8, Median, Fenster 900-2999",physWrite,476.0,473.0,469.0,482.0
+"Positionen 1-8, Median, Fenster 900-2999",postWrite,203.0,201.0,197.0,204.0
+"Positionen 1-8, Median, Fenster 900-2999",jobs_pre,0.0,626.5,625.0,632.5
+"Positionen 1-8, Median, Fenster 900-2999",D_app,227.0,512.5,507.0,522.0
+"Positionen 1-8, Median, Fenster 900-2999",preAppend,280.0,271.0,271.0,279.0
+"Positionen 1-8, Median, Fenster 900-2999",trig,1119.5,2035.0,2034.0,2045.0
+"Positionen 1-8, Median, Fenster 3000-5999",append,796.0,2072.0,2071.0,2095.0
+"Positionen 1-8, Median, Fenster 3000-5999",preWrite,124.0,1380.0,1371.0,1399.0
+"Positionen 1-8, Median, Fenster 3000-5999",physWrite,471.0,476.0,471.0,487.0
+"Positionen 1-8, Median, Fenster 3000-5999",postWrite,194.5,201.0,192.0,202.0
+"Positionen 1-8, Median, Fenster 3000-5999",jobs_pre,0.0,961.0,954.0,963.0
+"Positionen 1-8, Median, Fenster 3000-5999",D_app,251.0,547.0,537.0,564.0
+"Positionen 1-8, Median, Fenster 3000-5999",preAppend,303.0,303.0,295.0,310.0
+"Positionen 1-8, Median, Fenster 3000-5999",trig,1160.0,2443.0,2424.0,2456.0
+"Positionen 1-8, Median, Fenster 6000-8999",append,832.0,2517.0,2490.0,2529.0
+"Positionen 1-8, Median, Fenster 6000-8999",preWrite,161.0,1812.5,1802.0,1835.0
+"Positionen 1-8, Median, Fenster 6000-8999",physWrite,472.0,481.0,469.0,486.0
+"Positionen 1-8, Median, Fenster 6000-8999",postWrite,195.0,201.0,200.0,201.0
+"Positionen 1-8, Median, Fenster 6000-8999",jobs_pre,0.0,1355.5,1350.0,1375.5
+"Positionen 1-8, Median, Fenster 6000-8999",D_app,287.5,584.0,582.0,591.0
+"Positionen 1-8, Median, Fenster 6000-8999",preAppend,347.0,348.0,341.0,354.0
+"Positionen 1-8, Median, Fenster 6000-8999",trig,1239.0,2930.0,2898.0,2933.0
+"Positionen 1-8, Median, Fenster 1-1000",append,809.5,1506.0,1493.0,1512.0
+"Positionen 1-8, Median, Fenster 1-1000",preWrite,82.5,803.0,799.0,808.0
+"Positionen 1-8, Median, Fenster 1-1000",physWrite,499.5,480.0,479.0,481.0
+"Positionen 1-8, Median, Fenster 1-1000",postWrite,219.0,211.0,201.0,211.0
+"Positionen 1-8, Median, Fenster 1-1000",jobs_pre,0.0,434.0,433.0,436.0
+"Positionen 1-8, Median, Fenster 1-1000",D_app,223.0,505.0,494.0,510.0
+"Positionen 1-8, Median, Fenster 1-1000",preAppend,269.5,254.0,244.0,261.0
+"Positionen 1-8, Median, Fenster 1-1000",trig,1145.5,1824.5,1796.0,1832.0
+"Positionen 1-8, Median, Fenster 8000-8999",append,846.0,2635.0,2615.0,2662.0
+"Positionen 1-8, Median, Fenster 8000-8999",preWrite,173.0,1933.0,1927.5,1960.0
+"Positionen 1-8, Median, Fenster 8000-8999",physWrite,475.0,485.0,469.0,487.0
+"Positionen 1-8, Median, Fenster 8000-8999",postWrite,194.0,201.0,201.0,202.0
+"Positionen 1-8, Median, Fenster 8000-8999",jobs_pre,0.0,1472.0,1464.0,1483.0
+"Positionen 1-8, Median, Fenster 8000-8999",D_app,301.0,595.0,593.5,607.0
+"Positionen 1-8, Median, Fenster 8000-8999",preAppend,356.0,358.0,356.0,365.0
+"Positionen 1-8, Median, Fenster 8000-8999",trig,1264.5,3060.0,3033.0,3078.5
+"Positionen 1-8, Median, Fenster 1-8999",append,808.0,2078.0,2077.0,2102.0
+"Positionen 1-8, Median, Fenster 1-8999",preWrite,124.0,1381.0,1372.0,1400.5
+"Positionen 1-8, Median, Fenster 1-8999",physWrite,474.0,477.0,472.0,485.0
+"Positionen 1-8, Median, Fenster 1-8999",postWrite,198.0,202.0,197.0,203.0
+"Positionen 1-8, Median, Fenster 1-8999",jobs_pre,0.0,961.5,954.0,964.0
+"Positionen 1-8, Median, Fenster 1-8999",D_app,253.0,545.0,539.0,559.0
+"Positionen 1-8, Median, Fenster 1-8999",preAppend,305.0,303.0,299.0,311.0
+"Positionen 1-8, Median, Fenster 1-8999",trig,1183.0,2449.5,2431.0,2464.0
+"Steigung ms je 1000 Commits, Positionen 1 bis 8, Klassen von 100 Commits",preWrite,11.627484874675885,143.2554224801416,140.19422150882826,143.40564678766933
+"Steigung ms je 1000 Commits, Positionen 1 bis 8, Klassen von 100 Commits",jobs_pre,0.0,130.58970243239906,128.25110095896616,131.1964440054328
+"Steigung ms je 1000 Commits, Positionen 1 bis 8, Klassen von 100 Commits",D_app,10.427419022924639,11.843231674692337,11.782030703379027,13.25023665473107
+"Steigung ms je 1000 Commits, Positionen 1 bis 8, Klassen von 100 Commits",physWrite,-7.040457669671153,0.5843108202658556,-0.9524221097254809,1.150841667695576
+"Steigung ms je 1000 Commits, Positionen 1 bis 8, Klassen von 100 Commits",postWrite,-2.352265711816281,-0.8006338231057387,-1.0463431699386814,0.05037658970243221
+"Steigung ms je 1000 Commits, Positionen 1 bis 8, Klassen von 100 Commits",append,1.5092809811910708,144.57262213441987,138.84705930773345,144.66909494999388
+"Steigung ms je 1000 Commits, Positionen 1 bis 8, Klassen von 100 Commits",trig,12.23447339177677,156.76075235625797,150.90698440136632,159.78923323867141
+"Steigung ms je 1000 Commits, Positionen 1 bis 8, Klassen von 100 Commits",preAppend,12.180763057167573,12.38259867473351,12.047989463719794,14.726344816232446
+"Steigung ms je 1000 Commits, Position 9, Klassen von 1000 Commits",postWrite,381.55833333333334,392.6833333333333,384.45833333333337,395.8249999999999
+"Steigung ms je 1000 Commits, Position 9, Klassen von 1000 Commits",jobs_post,369.97499999999997,374.3583333333333,368.91666666666663,378.6166666666666
+"Steigung ms je 1000 Commits, Position 9, Klassen von 1000 Commits",append,392.3749999999999,535.9083333333333,523.8,538.1666666666665
+"Beziehung (3), alle",s,1.509280981191057,144.57262213441987,138.84705930773342,144.66909494999382
+"Beziehung (3), alle",Achsenabschnitt,810.6804578068623,1427.6946282805834,1413.839867061777,1432.7604553374217
+"Beziehung (3), ohne verzoegerte Schreib-Task",s,7.720665102687542,144.26707000864292,138.63114787833888,144.47005803185561
+"Beziehung (3), ohne verzoegerte Schreib-Task",Achsenabschnitt,762.3292292601283,1424.890294412205,1411.2926294055512,1430.4653901030306
+"Position 9, Median, Fenster 1-1000",postWrite,1684.0,1555.5,1524.0,1557.0
+"Position 9, Median, Fenster 1-1000",jobs_post,969.0,875.0,871.0,878.5
+"Position 9, Median, Fenster 1-1000",append,2314.0,2836.5,2835.5,2868.0
+"Position 9, Median, Fenster 1-1000",trig,2654.5,3166.0,3140.0,3173.5
+"Position 0, Median, Fenster 1-1000",preAppend,423.0,404.5,390.0,414.0
+"Position 0, Median, Fenster 1-1000",preWrite,84.0,801.5,795.5,805.0
+"Position 0, Median, Fenster 1-1000",append,862.5,1525.5,1516.0,1527.5
+"Position 9, Median, Fenster 8000-8999",postWrite,4746.5,4646.0,4638.0,4694.5
+"Position 9, Median, Fenster 8000-8999",jobs_post,3936.0,3850.0,3841.0,3884.5
+"Position 9, Median, Fenster 8000-8999",append,5401.0,7072.5,7067.0,7139.5
+"Position 9, Median, Fenster 8000-8999",trig,5830.0,7518.5,7469.0,7571.5
+"Position 0, Median, Fenster 8000-8999",preAppend,539.0,527.5,524.5,529.0
+"Position 0, Median, Fenster 8000-8999",preWrite,182.0,1958.5,1941.5,1978.5
+"Position 0, Median, Fenster 8000-8999",append,886.0,2699.0,2628.0,2708.5
+"alle Positionen, Fenster 1-500",trig_median,1292.0,1837.0,1805.5,1846.5
+"alle Positionen, Fenster 1-500",trig_mittel,1821.44,1983.658,1948.744,1991.422
+"alle Positionen, Fenster 1-500",append_median,920.0,1494.0,1482.0,1504.0
+"alle Positionen, Fenster 1-500",append_mittel,1390.022,1642.0,1623.138,1651.43
+"alle Positionen, Fenster 1-500",durchsatz_tsd_je_s,87.83984100491918,80.65654462614019,80.34208721205249,82.10159979966583
+"alle Positionen, Fenster 1-500",anteil_zeit_position9,0.17025540231904426,0.1555360943084891,0.15466375756304765,0.15611696559424942
+"alle Positionen, Fenster 1-500",anteil_append_am_trigger,0.7631445449754041,0.8292717465208278,0.8277636568400399,0.8329149441896935
+"alle Positionen, Fenster 501-1000",trig_median,1144.0,1852.5,1842.0,1884.0
+"alle Positionen, Fenster 501-1000",trig_mittel,1361.09,2003.534,1995.314,2033.256
+"alle Positionen, Fenster 501-1000",append_median,791.5,1536.5,1526.5,1546.0
+"alle Positionen, Fenster 501-1000",append_mittel,999.094,1680.292,1675.25,1696.454
+"alle Positionen, Fenster 501-1000",durchsatz_tsd_je_s,117.54917015039418,79.8563937522398,78.68905833795645,80.18537433206002
+"alle Positionen, Fenster 501-1000",anteil_zeit_position9,0.20753219845858834,0.16252650920494024,0.1622411309698624,0.1636448395684825
+"alle Positionen, Fenster 501-1000",anteil_append_am_trigger,0.7340396300024246,0.8386640805696335,0.8343533721282514,0.8395921644412859
+"alle Positionen, Fenster 8500-8999",trig_median,1287.0,3128.5,3106.5,3145.0
+"alle Positionen, Fenster 8500-8999",trig_mittel,1795.9,3589.974,3572.49,3607.36
+"alle Positionen, Fenster 8500-8999",append_median,857.0,2689.0,2662.5,2711.0
+"alle Positionen, Fenster 8500-8999",append_mittel,1360.796,3148.65,3130.916,3171.346
+"alle Positionen, Fenster 8500-8999",durchsatz_tsd_je_s,89.08847931399298,44.566896584766354,44.35210236849108,44.78500989505919
+"alle Positionen, Fenster 8500-8999",anteil_zeit_position9,0.33546522634890585,0.21341865197663254,0.2129486174551682,0.21357890534906412
+"alle Positionen, Fenster 8500-8999",anteil_append_am_trigger,0.7577237039924272,0.8770676333589046,0.876396015104311,0.879132107690943
+"alle Positionen, Fenster 1-8999",trig_median,1222.0,2548.0,2538.0,2557.0
+"alle Positionen, Fenster 1-8999",trig_mittel,1750.9097677519724,2766.0481164573844,2765.0215579508836,2787.2803644849428
+"alle Positionen, Fenster 1-8999",append_median,825.0,2161.0,2151.0,2173.0
+"alle Positionen, Fenster 1-8999",append_mittel,1299.8758750972331,2387.064562729192,2377.0270030003335,2408.5265029447714
+"alle Positionen, Fenster 1-8999",durchsatz_tsd_je_s,91.37833305841923,57.84252810388312,57.40190974381742,57.864003068189206
+"alle Positionen, Fenster 1-8999",anteil_zeit_position9,0.27106699312795146,0.19439839043323212,0.19428645812673676,0.1946481037794282
+"alle Positionen, Fenster 1-8999",anteil_append_am_trigger,0.7424002647299005,0.8629873603885188,0.8596775660446977,0.8641134683233919
+alle Positionen,"Rueckgang Durchsatz %, Fenster 1-500 -> 8500-8999",-1.421494272745627,44.795929621009876,44.47442535178392,45.717383469368464
+alle Positionen,"Rueckgang Durchsatz %, Fenster 501-1000 -> 8500-8999",24.211732673219355,44.420167697655245,43.086102641214744,44.46017371370829
+Dauer in Stunden,erster bis letzter Micro-Batch,4.3786652777777775,6.916177222222222,6.913716944444444,6.969258611111111
+Dauer in Stunden,Summe Trigger,4.376788055555555,6.914351944444444,6.911785833333333,6.967426666666666
+Dauer in Stunden,Summe Append,3.2493286111111113,5.966998333333334,5.9419072222222225,6.020647222222222
+Dauer in Stunden,Summe Zeit vor dem Write,0.3192716666666667,3.4666397222222223,3.4570605555555556,3.519001388888889
+Dauer in Stunden,Summe Jobs vor dem Write-Job,0.033869722222222225,2.464898888888889,2.4578977777777777,2.48893
+Dauer in Stunden,Summe Trigger der Position 9,1.1864027777777777,1.344138888888889,1.342866388888889,1.3561963888888888
+Dauer in Stunden,Summe Trigger ueber 10 s,0.4259705555555556,0.0,0.0,0.003106111111111111

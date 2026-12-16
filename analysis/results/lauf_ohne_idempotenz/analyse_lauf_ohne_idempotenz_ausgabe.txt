@@ -1,0 +1,227 @@
+=== 1 Laeufe
+  Lauf ohne die Optionen: B10_01_delta320_notxn_nometrics_r01_store_sales_sf500_mopt160000_20261213_051911Z__app-20261213051913-0079
+  mit Optionen 1   Micro-Batches im Event Log 9001, gewertet 8999 | Datensaetze 1439796948 | Beginn 29.11.2026 02:14:15 | Ende 29.11.2026 09:12:24 (UTC)
+  mit Optionen 2   Micro-Batches im Event Log 9001, gewertet 8999 | Datensaetze 1439796948 | Beginn 29.11.2026 17:04:43 | Ende 29.11.2026 23:59:41 (UTC)
+  mit Optionen 3   Micro-Batches im Event Log 9001, gewertet 8999 | Datensaetze 1439796948 | Beginn 30.11.2026 01:42:10 | Ende 30.11.2026 08:36:59 (UTC)
+  ohne Optionen    Micro-Batches im Event Log 9001, gewertet 8999 | Datensaetze 1439796948 | Beginn 13.12.2026 05:19:44 | Ende 13.12.2026 09:42:27 (UTC)
+
+=== 2 Jobs je Micro-Batch nach Position (Median) und Job vor dem Write-Job
+pos             0  1  2  3  4  5  6  7  8  9
+lauf                                        
+mit Optionen 1  5  3  3  3  3  3  3  3  3  5
+mit Optionen 2  5  3  3  3  3  3  3  3  3  5
+mit Optionen 3  5  3  3  3  3  3  3  3  3  5
+ohne Optionen   4  2  2  2  2  2  2  2  2  4
+  Jobs des Appends vor der Write-Stage (Event Log, Klasse A_v), Zahl der Micro-Batches je Anzahl, Positionen 1 bis 8:
+n_A_v            0.0   1.0
+lauf                      
+mit Optionen 1     0  7200
+mit Optionen 2     0  7200
+mit Optionen 3     0  7200
+ohne Optionen   7200     0
+  ebenso alle Positionen:
+n_A_v            0.0   1.0
+lauf                      
+mit Optionen 1     0  8999
+mit Optionen 2     0  8999
+mit Optionen 3     0  8999
+ohne Optionen   8999     0
+  Driver-Log, Zahl der Micro-Batches mit "Compute snapshot for version" der Zieltabelle vor dem Write (v) und nach dem Commit (n), je Position:
+lauf mit Optionen 1           mit Optionen 2           mit Optionen 3           ohne Optionen        
+            batches    n    v        batches    n    v        batches    n    v       batches    n  v
+pos                                                                                                  
+0               899    0  899            899    0  899            899    0  899           899    0  0
+1               900    0  900            900    0  900            900    0  900           900    0  0
+2               900    0  900            900    0  900            900    0  900           900    0  0
+3               900    0  900            900    0  900            900    0  900           900    0  0
+4               900    0  900            900    0  900            900    0  900           900    0  0
+5               900    0  900            900    0  900            900    0  900           900    0  0
+6               900    0  900            900    0  900            900    0  900           900    0  0
+7               900    0  900            900    0  900            900    0  900           900    0  0
+8               900    0  900            900    0  900            900    0  900           900    0  0
+9               900  900  900            900  900  900            900  900  900           900  900  0
+
+=== 3 Stoerungen (alle gewerteten Micro-Batches)
+                trig_ueber_10s  trig_ueber_20s  trig_ueber_60s  summe_trig_ueber_10s_s  trig_max_ms  tasks_fehlgeschlagen_oder_wiederholt  batches_mit_4_executoren  anteil_verzoegerte_schreibtask
+lauf                                                                                                                                                                                               
+mit Optionen 1             1.0             0.0             0.0                    11.0      11182.0                                   0.0                       0.0                           0.031
+mit Optionen 2             0.0             0.0             0.0                     0.0       8927.0                                   0.0                       0.0                           0.029
+mit Optionen 3             0.0             0.0             0.0                     0.0       8385.0                                   0.0                       0.0                           0.033
+ohne Optionen             31.0            10.0             5.0                  1533.0     343843.0                                   8.0                     860.0                           0.112
+  Lauf ohne die Optionen: Micro-Batches mit Trigger ueber 10 s in Gruppen (erster, letzter, Anzahl, Summe Trigger in s): [(250, 258, 5, 88), (1583, 1583, 1, 11), (2221, 2225, 5, 79), (2349, 2350, 2, 26), (2374, 2374, 1, 11), (4187, 4195, 9, 142), (8129, 8142, 8, 1174)]
+  Lauf ohne die Optionen: vier statt fuenf schreibende Executoren in den Micro-Batches 8140 bis 8999 (860); fehlgeschlagene oder wiederholte Tasks in Micro-Batch [8130]
+  Anteil der Micro-Batches mit verzoegerter Schreib-Task je 1000 Commits:
+k                500    1500   2500   3500   4500   5500   6500   7500   8500
+lauf                                                                         
+mit Optionen 1  0.023  0.025  0.031  0.035  0.035  0.037  0.037  0.026  0.028
+mit Optionen 2  0.027  0.038  0.026  0.021  0.025  0.025  0.033  0.038  0.032
+mit Optionen 3  0.036  0.037  0.034  0.038  0.033  0.038  0.026  0.018  0.038
+ohne Optionen   0.193  0.105  0.169  0.125  0.066  0.114  0.073  0.072  0.090
+
+=== 4 Positionen 1 bis 8: Mediane je Commit-Fenster (ms)
+  Fenster 1 bis 899
+    append                                             ohne Optionen 815 | mit Optionen 1500 (1488 bis 1508)
+    preWrite                                           ohne Optionen 82 | mit Optionen 796 (792 bis 803)
+    physWrite                                          ohne Optionen 504 | mit Optionen 481 (480 bis 482)
+    postWrite                                          ohne Optionen 221 | mit Optionen 212 (203 bis 213)
+    jobs_pre                                           ohne Optionen 0 | mit Optionen 427 (425 bis 430)
+    D_app                                              ohne Optionen 223 | mit Optionen 505 (494 bis 512)
+    preAppend                                          ohne Optionen 269 | mit Optionen 257 (244 bis 261)
+    trig                                               ohne Optionen 1156 | mit Optionen 1824 (1792 bis 1826)
+  Fenster 900 bis 2999
+    append                                             ohne Optionen 778 | mit Optionen 1708 (1700 bis 1708)
+    preWrite                                           ohne Optionen 95 | mit Optionen 1012 (1008 bis 1018)
+    physWrite                                          ohne Optionen 476 | mit Optionen 473 (469 bis 482)
+    postWrite                                          ohne Optionen 203 | mit Optionen 201 (197 bis 204)
+    jobs_pre                                           ohne Optionen 0 | mit Optionen 626 (625 bis 632)
+    D_app                                              ohne Optionen 227 | mit Optionen 512 (507 bis 522)
+    preAppend                                          ohne Optionen 280 | mit Optionen 271 (271 bis 279)
+    trig                                               ohne Optionen 1120 | mit Optionen 2035 (2034 bis 2045)
+  Fenster 3000 bis 5999
+    append                                             ohne Optionen 796 | mit Optionen 2072 (2071 bis 2095)
+    preWrite                                           ohne Optionen 124 | mit Optionen 1380 (1371 bis 1399)
+    physWrite                                          ohne Optionen 471 | mit Optionen 476 (471 bis 487)
+    postWrite                                          ohne Optionen 194 | mit Optionen 201 (192 bis 202)
+    jobs_pre                                           ohne Optionen 0 | mit Optionen 961 (954 bis 963)
+    D_app                                              ohne Optionen 251 | mit Optionen 547 (537 bis 564)
+    preAppend                                          ohne Optionen 303 | mit Optionen 303 (295 bis 310)
+    trig                                               ohne Optionen 1160 | mit Optionen 2443 (2424 bis 2456)
+  Fenster 6000 bis 8999
+    append                                             ohne Optionen 832 | mit Optionen 2517 (2490 bis 2529)
+    preWrite                                           ohne Optionen 161 | mit Optionen 1812 (1802 bis 1835)
+    physWrite                                          ohne Optionen 472 | mit Optionen 481 (469 bis 486)
+    postWrite                                          ohne Optionen 195 | mit Optionen 201 (200 bis 201)
+    jobs_pre                                           ohne Optionen 0 | mit Optionen 1356 (1350 bis 1376)
+    D_app                                              ohne Optionen 288 | mit Optionen 584 (582 bis 591)
+    preAppend                                          ohne Optionen 347 | mit Optionen 348 (341 bis 354)
+    trig                                               ohne Optionen 1239 | mit Optionen 2930 (2898 bis 2933)
+  Fenster 1 bis 1000
+    append                                             ohne Optionen 810 | mit Optionen 1506 (1493 bis 1512)
+    preWrite                                           ohne Optionen 82 | mit Optionen 803 (799 bis 808)
+    physWrite                                          ohne Optionen 500 | mit Optionen 480 (479 bis 481)
+    postWrite                                          ohne Optionen 219 | mit Optionen 211 (201 bis 211)
+    jobs_pre                                           ohne Optionen 0 | mit Optionen 434 (433 bis 436)
+    D_app                                              ohne Optionen 223 | mit Optionen 505 (494 bis 510)
+    preAppend                                          ohne Optionen 270 | mit Optionen 254 (244 bis 261)
+    trig                                               ohne Optionen 1146 | mit Optionen 1824 (1796 bis 1832)
+  Fenster 8000 bis 8999
+    append                                             ohne Optionen 846 | mit Optionen 2635 (2615 bis 2662)
+    preWrite                                           ohne Optionen 173 | mit Optionen 1933 (1928 bis 1960)
+    physWrite                                          ohne Optionen 475 | mit Optionen 485 (469 bis 487)
+    postWrite                                          ohne Optionen 194 | mit Optionen 201 (201 bis 202)
+    jobs_pre                                           ohne Optionen 0 | mit Optionen 1472 (1464 bis 1483)
+    D_app                                              ohne Optionen 301 | mit Optionen 595 (594 bis 607)
+    preAppend                                          ohne Optionen 356 | mit Optionen 358 (356 bis 365)
+    trig                                               ohne Optionen 1264 | mit Optionen 3060 (3033 bis 3078)
+  Fenster 1 bis 8999
+    append                                             ohne Optionen 808 | mit Optionen 2078 (2077 bis 2102)
+    preWrite                                           ohne Optionen 124 | mit Optionen 1381 (1372 bis 1400)
+    physWrite                                          ohne Optionen 474 | mit Optionen 477 (472 bis 485)
+    postWrite                                          ohne Optionen 198 | mit Optionen 202 (197 bis 203)
+    jobs_pre                                           ohne Optionen 0 | mit Optionen 962 (954 bis 964)
+    D_app                                              ohne Optionen 253 | mit Optionen 545 (539 bis 559)
+    preAppend                                          ohne Optionen 305 | mit Optionen 303 (299 bis 311)
+    trig                                               ohne Optionen 1183 | mit Optionen 2450 (2431 bis 2464)
+
+=== 5 Steigungen: Gerade durch die Klassenmediane; ms je 1000 Commits (Achsenabschnitt in ms; R2)
+  Positionen 1 bis 8, Klassen von 100 Commits
+    preWrite   ohne Optionen    11.6 (Achse     75; R2 0.99) | mit Optionen   143.3 (140.2 bis 143.4; Achse 738; R2 1.00 bis 1.00)
+    jobs_pre   ohne Optionen     0.0 (Achse      0; R2 nan) | mit Optionen   130.6 (128.3 bis 131.2; Achse 368; R2 1.00 bis 1.00)
+    D_app      ohne Optionen    10.4 (Achse    209; R2 0.94) | mit Optionen    11.8 (11.8 bis 13.3; Achse 494; R2 0.82 bis 0.92)
+    physWrite  ohne Optionen    -7.0 (Achse    518; R2 0.11) | mit Optionen     0.6 (-1.0 bis 1.2; Achse 476; R2 0.02 bis 0.11)
+    postWrite  ohne Optionen    -2.4 (Achse    210; R2 0.41) | mit Optionen    -0.8 (-1.0 bis 0.1; Achse 206; R2 0.00 bis 0.24)
+    append     ohne Optionen     1.5 (Achse    811; R2 0.00) | mit Optionen   144.6 (138.8 bis 144.7; Achse 1428; R2 0.99 bis 1.00)
+    trig       ohne Optionen    12.2 (Achse   1133; R2 0.17) | mit Optionen   156.8 (150.9 bis 159.8; Achse 1734; R2 0.99 bis 1.00)
+    preAppend  ohne Optionen    12.2 (Achse    254; R2 0.88) | mit Optionen    12.4 (12.0 bis 14.7; Achse 249; R2 0.83 bis 0.98)
+  Position 9, Klassen von 1000 Commits
+    postWrite  ohne Optionen   381.6 (Achse   1477; R2 1.00) | mit Optionen   392.7 (384.5 bis 395.8; Achse 1363; R2 1.00 bis 1.00)
+    jobs_post  ohne Optionen   370.0 (Achse    787; R2 1.00) | mit Optionen   374.4 (368.9 bis 378.6; Achse 714; R2 1.00 bis 1.00)
+    append     ohne Optionen   392.4 (Achse   2066; R2 1.00) | mit Optionen   535.9 (523.8 bis 538.2; Achse 2619; R2 1.00 bis 1.00)
+
+=== 6 Beziehung (3) fuer regulaere Micro-Batches (Positionen 1 bis 8): T_append = Achsenabschnitt + s * Commits/1000, Klassen von 100 Commits
+  alle                           ohne Optionen: s = 1.51, Achsenabschnitt 811 | mit Optionen: s = 144.57 (138.85 bis 144.67), Achsenabschnitt 1428 (1414 bis 1433)
+  ohne verzoegerte Schreib-Task  ohne Optionen: s = 7.72, Achsenabschnitt 762 | mit Optionen: s = 144.27 (138.63 bis 144.47), Achsenabschnitt 1425 (1411 bis 1430)
+  Median Append, regulaer ohne verz., Commits 501-1000 ohne Optionen 767 | mit Optionen 1525 (1510 bis 1527)
+  Median Append, regulaer ohne verz., Commits 8500-8999 ohne Optionen 836 | mit Optionen 2657 (2642 bis 2681)
+
+=== 7 Jeder zehnte Commit (Position 9) und der folgende (Position 0): Mediane in den ersten und letzten 1000 Commits (ms)
+  Commits 1-1000, Position 9, postWrite                ohne Optionen 1684 | mit Optionen 1556 (1524 bis 1557)
+  Commits 1-1000, Position 9, jobs_post                ohne Optionen 969 | mit Optionen 875 (871 bis 878)
+  Commits 1-1000, Position 9, append                   ohne Optionen 2314 | mit Optionen 2836 (2836 bis 2868)
+  Commits 1-1000, Position 9, trig                     ohne Optionen 2654 | mit Optionen 3166 (3140 bis 3174)
+  Commits 1-1000, Position 0, preAppend                ohne Optionen 423 | mit Optionen 404 (390 bis 414)
+  Commits 1-1000, Position 0, preWrite                 ohne Optionen 84 | mit Optionen 802 (796 bis 805)
+  Commits 1-1000, Position 0, append                   ohne Optionen 862 | mit Optionen 1526 (1516 bis 1528)
+  Commits 8000-8999, Position 9, postWrite             ohne Optionen 4746 | mit Optionen 4646 (4638 bis 4694)
+  Commits 8000-8999, Position 9, jobs_post             ohne Optionen 3936 | mit Optionen 3850 (3841 bis 3884)
+  Commits 8000-8999, Position 9, append                ohne Optionen 5401 | mit Optionen 7072 (7067 bis 7140)
+  Commits 8000-8999, Position 9, trig                  ohne Optionen 5830 | mit Optionen 7518 (7469 bis 7572)
+  Commits 8000-8999, Position 0, preAppend             ohne Optionen 539 | mit Optionen 528 (524 bis 529)
+  Commits 8000-8999, Position 0, preWrite              ohne Optionen 182 | mit Optionen 1958 (1942 bis 1978)
+  Commits 8000-8999, Position 0, append                ohne Optionen 886 | mit Optionen 2699 (2628 bis 2708)
+
+=== 8 Alle Positionen je Fenster (Definitionen von Abschnitt 4.3.5): Trigger, Append, Durchsatz = Datensaetze / Summe der Trigger-Dauern (Tsd. je s)
+  Fenster 1 bis 500
+    trig_median                                        ohne Optionen 1292 | mit Optionen 1837 (1806 bis 1846)
+    trig_mittel                                        ohne Optionen 1821 | mit Optionen 1984 (1949 bis 1991)
+    append_median                                      ohne Optionen 920 | mit Optionen 1494 (1482 bis 1504)
+    append_mittel                                      ohne Optionen 1390 | mit Optionen 1642 (1623 bis 1651)
+    durchsatz_tsd_je_s                                 ohne Optionen 87.8 | mit Optionen 80.7 (80.3 bis 82.1)
+    anteil_zeit_position9                              ohne Optionen 0.170 | mit Optionen 0.156 (0.155 bis 0.156)
+    anteil_append_am_trigger                           ohne Optionen 0.763 | mit Optionen 0.829 (0.828 bis 0.833)
+  Fenster 501 bis 1000
+    trig_median                                        ohne Optionen 1144 | mit Optionen 1852 (1842 bis 1884)
+    trig_mittel                                        ohne Optionen 1361 | mit Optionen 2004 (1995 bis 2033)
+    append_median                                      ohne Optionen 792 | mit Optionen 1536 (1526 bis 1546)
+    append_mittel                                      ohne Optionen 999 | mit Optionen 1680 (1675 bis 1696)
+    durchsatz_tsd_je_s                                 ohne Optionen 117.5 | mit Optionen 79.9 (78.7 bis 80.2)
+    anteil_zeit_position9                              ohne Optionen 0.208 | mit Optionen 0.163 (0.162 bis 0.164)
+    anteil_append_am_trigger                           ohne Optionen 0.734 | mit Optionen 0.839 (0.834 bis 0.840)
+  Fenster 8500 bis 8999
+    trig_median                                        ohne Optionen 1287 | mit Optionen 3128 (3106 bis 3145)
+    trig_mittel                                        ohne Optionen 1796 | mit Optionen 3590 (3572 bis 3607)
+    append_median                                      ohne Optionen 857 | mit Optionen 2689 (2662 bis 2711)
+    append_mittel                                      ohne Optionen 1361 | mit Optionen 3149 (3131 bis 3171)
+    durchsatz_tsd_je_s                                 ohne Optionen 89.1 | mit Optionen 44.6 (44.4 bis 44.8)
+    anteil_zeit_position9                              ohne Optionen 0.335 | mit Optionen 0.213 (0.213 bis 0.214)
+    anteil_append_am_trigger                           ohne Optionen 0.758 | mit Optionen 0.877 (0.876 bis 0.879)
+  Fenster 1 bis 8999
+    trig_median                                        ohne Optionen 1222 | mit Optionen 2548 (2538 bis 2557)
+    trig_mittel                                        ohne Optionen 1751 | mit Optionen 2766 (2765 bis 2787)
+    append_median                                      ohne Optionen 825 | mit Optionen 2161 (2151 bis 2173)
+    append_mittel                                      ohne Optionen 1300 | mit Optionen 2387 (2377 bis 2409)
+    durchsatz_tsd_je_s                                 ohne Optionen 91.4 | mit Optionen 57.8 (57.4 bis 57.9)
+    anteil_zeit_position9                              ohne Optionen 0.271 | mit Optionen 0.194 (0.194 bis 0.195)
+    anteil_append_am_trigger                           ohne Optionen 0.742 | mit Optionen 0.863 (0.860 bis 0.864)
+  Rueckgang des Durchsatzes in %, Fenster 1-500 -> 8500-8999 ohne Optionen -1.4 | mit Optionen 44.8 (44.5 bis 45.7)
+  Rueckgang des Durchsatzes in %, Fenster 501-1000 -> 8500-8999 ohne Optionen 24.2 | mit Optionen 44.4 (43.1 bis 44.5)
+  Durchsatz je 500 Commits (Tsd. je s); letzte Spalten: Lauf ohne die Optionen ohne Micro-Batches mit Trigger ueber 10 s, und deren Zahl
+lauf  mit Optionen 1  mit Optionen 2  mit Optionen 3  ohne Optionen  ohne Opt., Trigger bis 10 s  Zahl ueber 10 s
+k                                                                                                                
+250             80.3            82.1            80.7           87.8                         96.3                5
+750             79.9            80.2            78.7          117.5                        117.5                0
+1250            74.7            75.3            74.7          119.3                        119.3                0
+1750            73.0            72.3            71.7          109.4                        110.9                1
+2250            68.7            69.1            68.9           86.3                         97.2                8
+2750            65.3            66.2            65.6          107.6                        107.6                0
+3250            63.3            65.0            63.2          111.3                        111.3                0
+3750            60.7            60.7            60.8          106.8                        106.8                0
+4250            58.1            58.8            59.2           89.5                        104.5                9
+4750            56.2            58.0            56.6          104.2                        104.2                0
+5250            54.9            54.6            55.1           98.5                         98.5                0
+5750            53.4            52.6            53.4           98.3                         98.3                0
+6250            48.9            51.6            51.6           97.9                         97.9                0
+6750            48.9            49.0            49.8           94.5                         94.5                0
+7250            48.6            47.9            48.5           94.5                         94.5                0
+7750            46.9            46.8            47.4           91.5                         91.5                0
+8250            45.2            45.4            46.1           38.9                         89.2                8
+8750            44.3            44.6            44.8           89.1                         89.1                0
+
+=== 9 Dauer des Laufs (Stunden)
+  erster bis letzter Micro-Batch                       ohne Optionen 4.38 | mit Optionen 6.92 (6.91 bis 6.97)
+  Summe Trigger                                        ohne Optionen 4.38 | mit Optionen 6.91 (6.91 bis 6.97)
+  Summe Append                                         ohne Optionen 3.25 | mit Optionen 5.97 (5.94 bis 6.02)
+  Summe Zeit vor dem Write                             ohne Optionen 0.32 | mit Optionen 3.47 (3.46 bis 3.52)
+  Summe Jobs vor dem Write-Job                         ohne Optionen 0.03 | mit Optionen 2.46 (2.46 bis 2.49)
+  Summe Trigger der Position 9                         ohne Optionen 1.19 | mit Optionen 1.34 (1.34 bis 1.36)
+  Summe Trigger ueber 10 s                             ohne Optionen 0.43 | mit Optionen 0.00 (0.00 bis 0.00)

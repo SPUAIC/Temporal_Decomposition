@@ -1,0 +1,52 @@
+Laeufe: 96
+
+=== Datensaetze je Micro-Batch (ohne Batch 0 und den letzten), kleinster und groesster Wert ueber alle Laeufe
+         kleinster  groesster
+mopt                         
+160000    159990.0   159999.0
+640000    639989.0   639999.0
+2560000  2559990.0  2559999.0
+
+=== Summe der Datensaetze, Commits 1 bis 55: kleinster und groesster Wert je MOPT und Skalierungsfaktor (alle Laeufe der Zelle, beide Formate)
+                     min          max  count
+mopt    sf                                  
+160000  50     8799670.0    8799670.0     12
+        100    8799716.0    8799716.0      6
+        200    8799670.0    8799670.0      6
+        500    8799725.0    8799725.0     12
+640000  50    35199632.0   35199632.0     12
+        100   35199659.0   35199659.0      6
+        200   35199650.0   35199650.0      6
+        500   35199725.0   35199725.0      6
+2560000 50   140799663.0  140799663.0     12
+        100  140799709.0  140799709.0      6
+        200  140799590.0  140799590.0      6
+        500  140799697.0  140799697.0      6
+groesster Unterschied zwischen zwei Laeufen einer MOPT-Stufe:
+              min       max  unterschied_datensaetze  unterschied_prozent
+mopt                                                                     
+160000    8799670   8799725                       55              0.00063
+640000   35199632  35199725                       93              0.00026
+2560000 140799590 140799709                      119              0.00008
+
+=== Summe der Datensaetze, Commits 1 bis zum Ende des Fensters von Tabelle A3 (160k: 800, 640k: 220, 2,56M: 55): kleinster und groesster Wert je MOPT und Skalierungsfaktor (alle Laeufe der Zelle, beide Formate)
+                     min          max  count
+mopt    sf                                  
+160000  50   127995745.0  127995745.0     12
+        100  127995781.0  127995781.0      6
+        200  127995649.0  127995649.0      6
+        500  127996000.0  127996000.0     12
+640000  50   140798657.0  140798657.0     12
+        100  140798631.0  140798631.0      6
+        200  140798577.0  140798577.0      6
+        500  140798900.0  140798900.0      6
+2560000 50   140799663.0  140799663.0     12
+        100  140799709.0  140799709.0      6
+        200  140799590.0  140799590.0      6
+        500  140799697.0  140799697.0      6
+groesster Unterschied zwischen zwei Laeufen einer MOPT-Stufe:
+              min       max  unterschied_datensaetze  unterschied_prozent
+mopt                                                                     
+160000  127995649 127996000                      351              0.00027
+640000  140798577 140798900                      323              0.00023
+2560000 140799590 140799709                      119              0.00008

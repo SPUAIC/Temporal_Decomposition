@@ -1,0 +1,3 @@
+Versionen v1 bis v9002 (Commits 0 bis 9001)
+Wachstum je Commit: 918.7 Bytes = 0.897 KiB (lineare Anpassung, R2 = 1.000000)
+Groesse nach 9.000 Commits (v9001): 8287083 Bytes = 7.90 MiB
