@@ -1,4 +1,4 @@
-batch,snap_n,snap_ms,snap1_ms,snap1_version,jobs_n,jobs_ms,parquet_bytes,json_dateien,json_bytes,checkpoint_version
+batch,snap_n,snap_ms,snap1_ms,snap1_version,jobs_n,jobs_ms,parquet_bytes,json_files,json_bytes,checkpoint_version
 0,1,7725.843,7725.843,0,3,11718.853,,2,26135,
 1,1,747.845,747.845,1,3,2201.892,,3,49673,
 2,1,706.192,706.192,2,3,1533.422,,4,73201,

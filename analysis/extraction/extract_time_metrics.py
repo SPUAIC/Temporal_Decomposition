@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Zeitmetriken je Micro-Batch aus Run-Metrik (CSV) und Spark Event Log.
+"""Time metrics per micro-batch from the run metrics (CSV) and the Spark event log.
 
-Ebenen T, B, A und
-Stage-Summen der Ebene W. Task-Ereignisse werden nicht gelesen.
-Gleiche Regel fuer Delta und Iceberg. Liest nur, aendert keine Quelldaten.
+Levels T, B, A and
+stage sums of level W. Task events are not read.
+Same rule for Delta Lake and Iceberg. Only reads, changes no source data.
 
-Aufruf:
+Usage:
   extract_time_metrics.py --format iceberg|delta --eventlog X.gz --metrics-csv Y.csv
                           [--run-id RUN_ID] --out OUT.csv
 """
 import argparse, collections, csv, datetime, json, re, subprocess, sys
 
-METHOD_VERSION = "zeitmetriken_v1"
+METHOD_VERSION = "time_metrics_v1"
 
 def ts_ms(s):
     return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S.%fZ").replace(
@@ -34,7 +34,7 @@ def main():
     fmt = a.format
     wall_col = f"{fmt}_append_wall_time_ms"
 
-    # --- Run-Metrik
+    # --- run metrics
     rows = {}
     with open(a.metrics_csv, newline="") as f:
         for r in csv.DictReader(f):
@@ -43,12 +43,12 @@ def main():
             rows[int(r["micro_batch_id"])] = r
     run_ids = {r["run_id"] for r in rows.values()}
     if len(run_ids) != 1:
-        sys.exit(f"erwarte genau eine run_id in der Run-Metrik, gefunden: {len(run_ids)}")
+        sys.exit(f"expected exactly one run_id in the run metrics, found: {len(run_ids)}")
     run_id = run_ids.pop()
     m = re.search(r"_r(\d+)_.*?_sf(\d+)_mopt(\d+)", run_id)
     rep, sf, mopt = (m.group(1), m.group(2), m.group(3)) if m else ("", "", "")
 
-    # --- Event Log (ohne Task-Ereignisse)
+    # --- event log (without task events)
     jobs, jobend, jobfail, stages, prog = {}, {}, set(), {}, {}
     stage_failed = set()
     p = subprocess.Popen(["zcat", a.eventlog], stdout=subprocess.PIPE, bufsize=1 << 20)
@@ -89,7 +89,7 @@ def main():
             prog[pg["batchId"]] = pg
     p.wait()
     if p.returncode != 0:
-        sys.exit(f"zcat Fehler {p.returncode}")
+        sys.exit(f"zcat error {p.returncode}")
 
     bybatch = collections.defaultdict(list)
     for jid, j in jobs.items():

@@ -1,0 +1,48 @@
+=== Share of micro-batches with a distance over 250 ms between the slowest and the median write task, per format and MOPT (range and median of the runs, percent)
+                 runs  mean_task_min  mean_task_max  distance_min  distance_median  distance_max  over_250_min  over_250_median  over_250_max  z350_450_min  z350_450_max
+format  mopt                                                                                                                                                             
+delta   160000     18          366.5          386.0          44.0             82.0         388.0           2.9             39.6          63.7           1.7          52.4
+        640000     15          992.2         1090.0         128.2            429.0         455.0          17.9             81.5          88.7           4.5          40.8
+        2560000    15         3445.0         4928.5         323.5            489.2         704.5          65.5             88.8          93.8           8.1          30.9
+iceberg 160000     18          299.5          315.5          27.0             36.5         360.0           2.1              5.5          52.2           1.6          42.9
+        640000     15          868.0          914.2          92.8            112.0         432.0          11.2             18.9          85.9           3.1          38.8
+        2560000    15         3100.5         4449.5         228.5            255.5         488.0          41.8             50.9          87.9           6.3          17.9
+
+=== The same separately for runs with and without in-process instrumentation
+                              runs  over_250_min  over_250_median  over_250_max
+format  mopt    run_type                                                       
+delta   160000  instrumented    12           2.9             56.3          63.7
+                reference        6           2.9              3.7          10.5
+        640000  instrumented    12          76.8             84.8          88.7
+                reference        3          17.9             19.6          20.5
+        2560000 instrumented    12          82.0             88.9          93.8
+                reference        3          65.5             74.5          90.9
+iceberg 160000  instrumented    12           2.1              4.6          52.2
+                reference        6           3.1              9.7          13.7
+        640000  instrumented    12          11.2             16.5          85.9
+                reference        3          19.2             25.0          29.0
+        2560000 instrumented    12          45.5             51.2          87.9
+                reference        3          41.8             49.1          78.2
+
+2.56M, all 30 runs: median write task 3100 to 4928 ms | share over 250 ms 41.8 to 93.8 % | median Iceberg 50.9 %, Delta 88.8 %
+
+=== Reference runs SF 50 (basis of T0 in Table 8): evaluated, regular, and regular micro-batches without delayed write task per run
+ format    mopt  rep   n  regular  regular_without_delay  over_250_pct
+  delta  160000    1 899      720                    648          10.5
+  delta  160000    2 899      720                    694           4.0
+  delta  160000    3 899      720                    685           4.4
+  delta  640000    1 224      180                    151          17.9
+  delta  640000    2 224      180                    145          19.6
+  delta  640000    3 224      180                    143          20.5
+  delta 2560000    1  55       45                     15          65.5
+  delta 2560000    2  55       45                      4          90.9
+  delta 2560000    3  55       45                     11          74.5
+iceberg  160000    1 899      779                    701          13.5
+iceberg  160000    2 899      720                    677           7.8
+iceberg  160000    3 899      844                    758          11.6
+iceberg  640000    1 224      211                    162          25.0
+iceberg  640000    2 224      200                    143          29.0
+iceberg  640000    3 224      167                    142          19.2
+iceberg 2560000    1  55       49                     11          78.2
+iceberg 2560000    2  55       55                     32          41.8
+iceberg 2560000    3  55       55                     28          49.1

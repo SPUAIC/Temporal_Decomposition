@@ -1,0 +1,49 @@
+Part 1. Log: iceberg_sf500_mopt160k_rep03_namenode_20261116_0443-2240_UTC.log.gz | rows 635458 | from 2026-11-16 04:43:57,804 to 2026-11-16 22:37:05,682 (UTC)
+Rejected completions: 11644 | all with "COMMITTED but not COMPLETE(numNodes= 0 < minimum = 1)" | each file rejected exactly once
+                                                rejected  completed_files  share_pct
+kind                                                                                
+Spark checkpoint                                      66            18004       0.37
+metric table of the in-process instrumentation      2301            45090       5.10
+target table, data file                             7255           108012       6.72
+target table, metadata                              2022            36127       5.60
+Replicas per block allocation (lines "BLOCK* allocate"): {2: 207433} | allocations 207433
+Time from the rejection to the completion of the same file (ms):
+                                                 count   mean   std    min     1%    50%    99%     max
+kind                                                                                                   
+Spark checkpoint                                  66.0  401.1   0.4  400.0  400.0  401.0  402.0   402.0
+metric table of the in-process instrumentation  2301.0  401.8  16.6  400.0  401.0  401.0  402.0  1074.0
+target table, data file                         7255.0  402.1  21.3  400.0  401.0  402.0  403.0  2122.0
+target table, metadata                          2022.0  401.6  11.3  400.0  400.0  401.0  402.0   824.0
+target table (data and metadata): 9264 of 9277 between 400 and 449 ms; median 402 ms; 1st to 99th percentile 401 to 403 ms; outside: [453, 453, 486, 523, 557, 577, 596, 605, 617, 620, 771, 824, 2122]
+target table and checkpoint: 9330 of 9343 between 400 and 449 ms
+
+Part 2. Assignment: 108012 data files, 12 per micro-batch, each in the time window of the write stage of its micro-batch; partition index from the file name -> write task
+completion rejected   False  True     All
+task delayed                             
+False                100337   292  100629
+True                    399  6960    7359
+All                  100736  7252  107988
+write tasks 107988 | delayed 7359 (6.81 %) | with rejected completion 7252 (6.72 %) | of the delayed ones with rejected completion 94.6 % | of those with rejected completion delayed 96.0 %
+task duration above the median of the micro-batch (ms), with rejected completion: median 404, 5th to 95th percentile 314 to 525 | without: median -0, 5th to 95th percentile -39 to 37
+
+Part 3. Micro-batches (rule of the article: maxw - medw > 250 ms)
+completion of a data file rejected  False  True   All
+write task delayed                                   
+False                                4203   102  4305
+True                                   52  4642  4694
+All                                  4255  4744  8999
+micro-batches 8999 | with delayed write task 4694 (52.16 %) | with rejected completion of a data file 4744 | of the former with a rejected completion 98.9 % | conversely 97.8 %
+
+Part 4. Commit (time after the write 300 to 500 ms above the rolling median = q; over 500 ms = long) against the number of rejected completions of metadata files in the micro-batch
+rejected completions     0     1   2   All
+q                                         
+False                 6963   171  13  7147
+True                    29  1822   1  1852
+All                   6992  1993  14  8999
+rejected completions     0     1   2   All
+long                                      
+False                 6469  1849   1  8319
+True                   523   144  13   680
+All                   6992  1993  14  8999
+commits with q 1852 (20.58 %) | of which with a rejected completion of a metadata file 1823 (98.4 %) | micro-batches with exactly one rejected completion 1993, of which q 91.4 %
+time after the write above the rolling median (ms) by number of rejected completions: 0: median -4 (10th to 90th percentile -21 to 43; n 6992); 1: median 397 (10th to 90th percentile 380 to 425; n 1993); 2: median 792 (10th to 90th percentile 774 to 806; n 14)

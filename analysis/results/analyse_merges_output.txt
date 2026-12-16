@@ -1,0 +1,83 @@
+=== A) 36 instrumented Iceberg runs: change d of the number of manifests against the previous micro-batch
+evaluated micro-batches 60198 | d = +1: 59463 | d < 0: 696 | d = 0: 39 | d > 1: 0
+increase of the total size (MiB) at d = +1: min 0.010, median 0.011, max 0.012 | at d = 0: min 0.002, max 0.003 | at d < 0: min -0.811, max -0.005
+Cross-check: commits with an increase of the total size below 0.006 MiB: 735 | of which d <= 0: 735 | d <= 0 with an increase from 0.006 MiB: 0
+
+Merging commits: narrow count (d < 0) 696 | complete (d <= 0) 735 | difference 39
+Commits with d = 0 per run:
+                n                                     micro_batches manifeste_before  mib_before_min  mib_before_max  increase_kib  postWrite_median  long
+sf  mopt   rep                                                                                                                                            
+200 160000 1    5                    [3124, 3125, 3126, 3127, 3128]              [2]           7.990           8.000           2.5            2027.0     5
+           2    5                    [3124, 3125, 3126, 3127, 3128]              [2]           7.989           8.000           2.7            2155.0     5
+           3    5                    [3124, 3125, 3126, 3127, 3128]              [2]           7.990           8.000           2.5            2037.0     5
+500 160000 1    8  [3145, 3146, 3147, 3148, 6275, 6276, 6277, 6278]           [2, 3]           7.990          15.987           2.6            2014.0     8
+           2    8  [3145, 3146, 3147, 3148, 6275, 6276, 6277, 6278]           [2, 3]           7.990          15.987           2.7            2033.0     8
+           3    8  [3145, 3146, 3147, 3148, 6275, 6276, 6277, 6278]           [2, 3]           7.990          15.987           2.6            2067.5     8
+
+By position (complete): 99 to 101 manifests before: 561 | fewer than 99: 174 | more than 101: 0   (narrow count 561 | 135 | 0)
+Cases with fewer than 99 manifests: total size before 7.989 to 15.990 MiB | next multiple of 8 MiB: {1.0: 117, 2.0: 57} | largest distance to it 0.021 MiB | per (SF, MOPT): {(200, 160000): 60, (500, 160000): 114}
+Number of manifests before in the cases below 99 (value: cases): {2: 27, 3: 21, 4: 15, 5: 6, 6: 6, 7: 6, 8: 6, 9: 6, 11: 6, 12: 3, 14: 8, 15: 1, 17: 3, 18: 1, 19: 5, 22: 1, 23: 2, 24: 6, 30: 3, 31: 6, 38: 2, 39: 1, 40: 3, 41: 3, 50: 3, 52: 3, 53: 3, 66: 3, 67: 3, 69: 3, 86: 3, 88: 3, 91: 3}
+Long commit (T_postWrite > 3 x median of the surrounding 201): 733 of 735 merging commits (narrow count 694 of 696) | not long: [{'sf': 100, 'mopt': 160000, 'rep': 3, 'batch': 990, 'd': -98.0, 'mf_before': 99.0, 'postWrite': 2460, 'med': 1760.0}, {'sf': 100, 'mopt': 2560000, 'rep': 1, 'batch': 99, 'd': -98.0, 'mf_before': 99.0, 'postWrite': 2628, 'med': 3034.0}]
+
+Per cell (sum of the three runs):
+             zus_previous  zus  commits  commits_per_zus
+sf  mopt                                                
+50  160000             27   27     2697             99.9
+    640000              6    6      672            112.0
+    2560000             0    0      165              NaN
+100 160000             54   54     5397             99.9
+    640000             12   12     1347            112.2
+    2560000             3    3      333            111.0
+200 160000            141  156    10797             69.2
+    640000             27   27     2697             99.9
+    2560000             6    6      669            111.5
+500 160000            339  363    26997             74.4
+    640000             66   66     6744            102.2
+    2560000            15   15     1683            112.2
+Commits per merging commit over all 36 runs: 81.9 (narrow count 86.5)
+
+=== B) SF 500, instrumented runs: duration of a merging commit (T_postWrite, ms)
+  narrow count (d < 0)   n 420 | p10 874 | Median 1698 | p90 2349 | min 620 | max 29006
+  complete (d <= 0)      n 444 | p10 881 | Median 1766 | p90 2315 | min 620 | max 29006
+  only d = 0             n  24 | p10 1984 | Median 2048 | p90 2161 | min 1938 | max 2208
+  other commits at SF 500: median 190 ms (narrow count 190)
+  only SF 500 / 160k (complete): n 363 | p10 981 | median 1914 | p90 2346
+
+=== C) SF 500 / 160k: places of the merges and comparison with the runs without in-process instrumentation
+narrow count (d < 0): merges per run {1: 113, 2: 113, 3: 113} | places equal in all three runs: False | commits per merge 79.6
+   run 1: not in run 1: [] | only in run 1: []
+   run 2: not in run 1: [] | only in run 1: []
+   run 3: not in run 1: [np.int64(6227)] | only in run 1: [np.int64(6228)]
+   instrumented run 1: evaluated 8999 | long commits 182 | merges (of 113) with a long commit at the place or up to 4 commits after: 113 | these micro-batches: 125, share of the run time 1.95 % | their T_postWrite median 1944 ms | others 203 ms
+   instrumented run 2: evaluated 8999 | long commits 502 | merges (of 113) with a long commit at the place or up to 4 commits after: 113 | these micro-batches: 143, share of the run time 2.32 % | their T_postWrite median 1950 ms | others 204 ms
+   instrumented run 3: evaluated 8999 | long commits 1694 | merges (of 113) with a long commit at the place or up to 4 commits after: 112 | these micro-batches: 188, share of the run time 2.73 % | their T_postWrite median 1618 ms | others 184 ms
+   reference run 1: evaluated 8999 | long commits 137 | merges (of 113) with a long commit at the place or up to 4 commits after: 113 | these micro-batches: 115, share of the run time 3.25 % | their T_postWrite median 1826 ms | others 203 ms
+   reference run 2: evaluated 8999 | long commits 138 | merges (of 113) with a long commit at the place or up to 4 commits after: 113 | these micro-batches: 116, share of the run time 3.31 % | their T_postWrite median 1782 ms | others 200 ms
+   reference run 3: evaluated 8999 | long commits 210 | merges (of 113) with a long commit at the place or up to 4 commits after: 112 | these micro-batches: 116, share of the run time 3.06 % | their T_postWrite median 1768 ms | others 187 ms
+complete (d <= 0): merges per run {1: 121, 2: 121, 3: 121} | places equal in all three runs: False | commits per merge 74.4
+   run 1: not in run 1: [] | only in run 1: []
+   run 2: not in run 1: [] | only in run 1: []
+   run 3: not in run 1: [np.int64(6227)] | only in run 1: [np.int64(6228)]
+   instrumented run 1: evaluated 8999 | long commits 182 | merges (of 121) with a long commit at the place or up to 4 commits after: 121 | these micro-batches: 125, share of the run time 1.95 % | their T_postWrite median 1944 ms | others 203 ms
+   instrumented run 2: evaluated 8999 | long commits 502 | merges (of 121) with a long commit at the place or up to 4 commits after: 121 | these micro-batches: 143, share of the run time 2.32 % | their T_postWrite median 1950 ms | others 204 ms
+   instrumented run 3: evaluated 8999 | long commits 1694 | merges (of 121) with a long commit at the place or up to 4 commits after: 120 | these micro-batches: 189, share of the run time 2.74 % | their T_postWrite median 1618 ms | others 184 ms
+   reference run 1: evaluated 8999 | long commits 137 | merges (of 121) with a long commit at the place or up to 4 commits after: 121 | these micro-batches: 121, share of the run time 3.45 % | their T_postWrite median 1849 ms | others 203 ms
+   reference run 2: evaluated 8999 | long commits 138 | merges (of 121) with a long commit at the place or up to 4 commits after: 121 | these micro-batches: 122, share of the run time 3.51 % | their T_postWrite median 1836 ms | others 200 ms
+   reference run 3: evaluated 8999 | long commits 210 | merges (of 121) with a long commit at the place or up to 4 commits after: 120 | these micro-batches: 122, share of the run time 3.24 % | their T_postWrite median 1862 ms | others 187 ms
+The eight additional places (d = 0, run 1 with in-process instrumentation): [np.int64(3145), np.int64(3146), np.int64(3147), np.int64(3148), np.int64(6275), np.int64(6276), np.int64(6277), np.int64(6278)]
+   instrumented run 1: T_postWrite at these places [2007, 2095, 2116, 2001, 1979, 2049, 2021, 1995] | rolling median [190, 190, 191, 190, 222, 222, 222, 222] | long: 8 of 8
+   instrumented run 2: T_postWrite at these places [2165, 1938, 2208, 2048, 2065, 2018, 1998, 1974] | rolling median [190, 190, 190, 190, 215, 215, 215, 215] | long: 8 of 8
+   instrumented run 3: T_postWrite at these places [1998, 2058, 2078, 2011, 2077, 2048, 2151, 2188] | rolling median [171, 171, 171, 171, 249, 249, 249, 244] | long: 8 of 8
+   reference run 1: T_postWrite at these places [2005, 274, 2031, 2043, 225, 1986, 216, 1967] | rolling median [192, 192, 192, 192, 219, 219, 219, 219] | long: 5 of 8
+   reference run 2: T_postWrite at these places [2060, 193, 2285, 2084, 222, 1996, 221, 2861] | rolling median [189, 189, 189, 189, 219, 219, 219, 219] | long: 5 of 8
+   reference run 3: T_postWrite at these places [2182, 164, 2155, 1992, 212, 2089, 219, 2236] | rolling median [169, 169, 169, 169, 214, 214, 214, 214] | long: 5 of 8
+
+=== D) Third reference run without in-process instrumentation, SF 500 / 160k: listing of the metadata folder against the places from the instrumented runs
+  narrow count (113 places)   merged manifests in the listing 121 | places 113 | minutes with equal count 83 of 100 | cumulative: largest difference 8, at the end 8
+  complete (121 places)       merged manifests in the listing 121 | places 121 | minutes with equal count 84 of 100 | cumulative: largest difference 1, at the end 0
+  commit duration according to the library in this run at the 121 places: p10 168 | median 216 | p90 1990 ms | at the eight additional places: [2179, 160, 2152, 1989, 209, 2086, 214, 2232] | other commits median 185 ms
+
+=== E) T_postWrite minus commit duration according to the library in the merging commits (instrumented runs with a complete driver log)
+Instrumented runs with commit reports: 26 | merging commits in them: 306 (of which d = 0: 8)
+Difference (ms): all commits median 3.3 | merging median 2.9, p10 2.2, p90 3.9 | d = 0: median 2.7, min 2.3, max 3.0
+merging commits, first against second half of a run: median 3.0 against 2.9 ms

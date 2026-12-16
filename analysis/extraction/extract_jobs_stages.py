@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Liest ein Spark Event Log (gz) und schreibt zwei Dateien:
-  <out>_jobs.csv.gz   je Job: Batch, Gruppe, Beschreibung, Zeiten, Stages (Name, Taskzahl)
-  <out>_stages.csv.gz je Stage: Aggregate aus den TaskEnd-Ereignissen
-Aufruf: extract_jobs_stages.py EVENTLOG.gz OUT_PREFIX
-Methode zeitmetriken_jobs_v1. Keine Aenderung an den Quelldaten."""
+"""Reads a Spark event log (gz) and writes two files:
+  <out>_jobs.csv.gz   per job: batch, group, description, times, stages (name, number of tasks)
+  <out>_stages.csv.gz per stage: aggregates from the TaskEnd events
+Usage: extract_jobs_stages.py EVENTLOG.gz OUT_PREFIX
+Method time_metrics_jobs_v1. No change to the source data."""
 import sys, re, gzip, subprocess, statistics, os
 src, out = sys.argv[1], sys.argv[2]
 JH = re.compile(rb'"Job ID":(\d+),"Submission Time":(\d+)')
@@ -12,7 +12,7 @@ JG = re.compile(rb'"spark\.jobGroup\.id":"([^"]*)"')
 JB = re.compile(rb'"streaming\.sql\.batchId":"(\d+)"')
 JD = re.compile(rb'"spark\.job\.description":"((?:[^"\\]|\\.)*)"')
 JX = re.compile(rb'"spark\.sql\.execution\.id":"(\d+)"')
-JE = re.compile(rb'"Job ID":(\d+),"Completion Time":(\d+),"Job Result":\{"Result":"(\w+)"')
+PER = re.compile(rb'"Job ID":(\d+),"Completion Time":(\d+),"Job Result":\{"Result":"(\w+)"')
 TH = re.compile(rb'"Stage ID":(\d+),"Stage Attempt ID":(\d+),"Task Type":"(\w)\w*","Task End Reason":\{"Reason":"(\w+)".*?"Launch Time":(\d+),"Executor ID":"([^"]+)".*?"Finish Time":(\d+)')
 TM = re.compile(rb'"Executor Deserialize Time":(\d+),.*?"Executor Run Time":(\d+),"Executor CPU Time":(\d+),.*?"JVM GC Time":(\d+),"Result Serialization Time":(\d+).*?"Fetch Wait Time":(\d+).*?"Shuffle Bytes Written":(\d+).*?"Records Read":(\d+)\},"Output Metrics":\{"Bytes Written":(\d+),"Records Written":(\d+)')
 jobs = {}; st = {}
@@ -45,7 +45,7 @@ for line in p.stdout:
         ss = JS.findall(line)
         jobs[int(h.group(1))] = [int(h.group(2)), -1, b'', g.group(1) if g else b'', b.group(1) if b else b'', (d.group(1)[:80].replace(b',', b';').replace(b'\\n', b' ') if d else b''), x.group(1) if x else b'', ss]
     elif line.startswith(kE):
-        h = JE.search(line)
+        h = PER.search(line)
         if h and int(h.group(1)) in jobs:
             j = jobs[int(h.group(1))]; j[1] = int(h.group(2)); j[2] = h.group(3)
 with gzip.open(out + '_jobs.csv.gz', 'wb', compresslevel=4) as fo:

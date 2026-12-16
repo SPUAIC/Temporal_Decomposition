@@ -1,4 +1,4 @@
-batch,seq,commit_bibliothek_ms,committed_in_ms,datendateien,tabellen_bytes
+batch,seq,commit_library_ms,committed_in_ms,datafiles,tables_bytes
 0,1,488.867906,509,12,8724597
 1,2,193.48922599999997,197,24,17348416
 2,3,194.585377,199,36,25951869

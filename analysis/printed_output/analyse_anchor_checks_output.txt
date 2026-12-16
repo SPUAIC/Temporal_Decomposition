@@ -1,0 +1,7 @@
+                      runs  batches  order_violated  nfail  fail_write  rc_unequal  add_minus_root_min  add_minus_root_med  add_minus_root_max
+format  run_type                                                                                                                              
+delta   instrumented    36    60198               0      0           0           0                 4.0                 4.0                 6.0
+        reference       12    30531               0      0           0           0                 4.0                 5.0                 6.0
+iceberg instrumented    36    60198               0      0           0           0                 3.0                 4.0                 5.0
+        reference       12    30531               0      0           0           0                 3.0                 5.0                 7.0
+total: runs 96, micro-batches 181458, order violated 0, tasks failed 0

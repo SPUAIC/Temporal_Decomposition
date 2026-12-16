@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""RQ4: Wie weit entsprechen ueblich berichtete Kennzahlen je Micro-Batch den rekonstruierten Abschnitten?
-Quellen der berichteten Kennzahlen: (a) Fortschrittsmeldung von Spark (Dauer triggerExecution, addBatch, numInputRows), (b) Metrikdatei der internen Messung.
-1) Zeitspalten gegen Abschnitte (72 Laeufe mit Messung).  2) Wo Zustand und Zehnerzyklus in den berichteten Spalten erscheinen (SF 500).
-3) Durchsatz- und CPU-Kennzahlen.  4) Selbst gemeldeter Aufwand der Messung.  5) Fortschrittsmeldung mit und ohne Messung (SF 50).
-Schreibt results/rq4_*.csv und abbildungen/rq4_*.png."""
+"""RQ4: How far do commonly reported metrics per micro-batch agree with the reconstructed intervals?
+Sources of the reported metrics: (a) progress report of Spark (duration triggerExecution, addBatch, numInputRows), (b) metrics file of the in-process instrumentation.
+1) Time columns against intervals (72 instrumented runs).  2) Where state and period of ten commits appear in the reported columns (SF 500).
+3) Throughput and CPU metrics.  4) Self-reported cost of the instrumentation.  5) Progress report with and without instrumentation (SF 50).
+Writes results/rq4_*.csv and figures/rq4_*.png."""
 import os, pandas as pd, numpy as np, warnings; warnings.filterwarnings('ignore')
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-import laufliste as L
-pd.set_option('display.width', 250); pd.set_option('display.max_columns', 60); E = L.ERGEBNISSE; AB = os.path.join(E, 'abbildungen'); R = []; ST = []; ZY = []; LV = []
-for r in [r for r in L.laeufe() if r['messung'] == 'mit']:
-    m = pd.read_csv(L.pfad(r, 'metrikdatei')).rename(columns={'iceberg_append_wall_time_ms': 'append_wall', 'delta_append_wall_time_ms': 'append_wall', 'micro_batch_id': 'batch'})
-    j = pd.read_csv(os.path.join(E, 'jobklassen', r['kennung'] + '.csv.gz')); b = pd.read_csv(os.path.join(E, 'batches_mit', r['kennung'] + '.csv'))[['micro_batch_id', 'num_input_rows']].rename(columns={'micro_batch_id': 'batch'})
+import run_list as L
+pd.set_option('display.width', 250); pd.set_option('display.max_columns', 60); E = L.RESULTS; AB = os.path.join(E, 'figures'); R = []; ST = []; ZY = []; LV = []
+for r in [r for r in L.runs() if r['run_type'] == 'instrumented']:
+    m = pd.read_csv(L.path_of(r, 'metrics_file')).rename(columns={'iceberg_append_wall_time_ms': 'append_wall', 'delta_append_wall_time_ms': 'append_wall', 'micro_batch_id': 'batch'})
+    j = pd.read_csv(os.path.join(E, 'job_classes', r['run_key'] + '.csv.gz')); b = pd.read_csv(os.path.join(E, 'batches_with', r['run_key'] + '.csv'))[['micro_batch_id', 'num_input_rows']].rename(columns={'micro_batch_id': 'batch'})
     d = j.merge(m, on='batch', how='inner').merge(b, on='batch', how='left'); d = d[(d.batch > 0) & (d.rc > 0.6 * r['mopt'])]; d['dw'] = d.data_write_duration_ms; d['mc'] = d.metadata_commit_duration_ms; d['nonapp'] = d.addBatch - d.append; d['pos'] = d.batch % 10
     q = lambda a, bb: (a / bb).replace([np.inf, -np.inf], np.nan).median(); k = dict(format=r['format'], sf=r['sf'], mopt=r['mopt'], rep=r['rep'])
     R.append({**k, 'trig': q(d.spark_duration_triggerExecution_ms, d.trig), 'addBatch': q(d.spark_duration_addBatch_ms, d.addBatch), 'append_wall': q(d.append_wall, d.append), 'app_add': q(d.append, d.addBatch),
@@ -23,29 +23,29 @@ for r in [r for r in L.laeufe() if r['messung'] == 'mit']:
         'ovh_fb': q(d.metrics_overhead_in_foreachBatch_ms, d.nonapp), 'ovh': q(d.metrics_overhead_ms, d.nonapp), 'ovh_fb_ms': d.metrics_overhead_in_foreachBatch_ms.median(), 'nonapp_ms': d.nonapp.median(), 'net_app': q(d.spark_net_addBatch_ms, d.append), 'net_ms': d.spark_net_addBatch_ms.median()})
     if r['sf'] == 500:
         g = d[(d.pos != 9)] if r['format'] == 'delta' else d; w = {160000: 100, 640000: 25, 2560000: 10}[r['mopt']]; c = g.assign(kk=g.batch // w * w + w / 2).groupby('kk')[['dw', 'mc', 'preWrite', 'physWrite', 'postWrite', 'append']].median()
-        for y in c.columns: s, a = np.polyfit(c.index, c[y].values, 1); ST.append({**k, 'spalte': y, 'a': a, 'b': s * 1000, 'r2': np.corrcoef(c.index, c[y].values)[0, 1] ** 2, 'erste': c[y].iloc[0], 'letzte': c[y].iloc[-1]})
+        for y in c.columns: s, a = np.polyfit(c.index, c[y].values, 1); ST.append({**k, 'column': y, 'a': a, 'b': s * 1000, 'r2': np.corrcoef(c.index, c[y].values)[0, 1] ** 2, 'first_bin': c[y].iloc[0], 'last_bin': c[y].iloc[-1]})
     if r['format'] == 'delta':
-        for y in ['dw', 'mc', 'postWrite', 'append']: ZY.append({**k, 'spalte': y, 'p9': d[d.pos == 9][y].median(), 'sonst': d[d.pos.between(1, 8)][y].median()})
+        for y in ['dw', 'mc', 'postWrite', 'append']: ZY.append({**k, 'column': y, 'p9': d[d.pos == 9][y].median(), 'other': d[d.pos.between(1, 8)][y].median()})
     if r['mopt'] == 160000 and r['sf'] == 500 and r['rep'] == 1: LV.append(d[['format', 'batch', 'pos', 'dw', 'mc', 'preWrite', 'physWrite', 'postWrite']])
-R = pd.DataFrame(R); R.to_csv(os.path.join(E, 'rq4_abgleich_laeufe.csv'), index=False); ST = pd.DataFrame(ST); ZY = pd.DataFrame(ZY); Z = R.groupby(['format', 'mopt', 'sf']).median(numeric_only=True).drop(columns='rep'); Z.to_csv(os.path.join(E, 'rq4_abgleich_zellen.csv'))
-def zeig(t, cols, nd=3):
+R = pd.DataFrame(R); R.to_csv(os.path.join(E, 'rq4_comparison_runs.csv'), index=False); ST = pd.DataFrame(ST); ZY = pd.DataFrame(ZY); Z = R.groupby(['format', 'mopt', 'sf']).median(numeric_only=True).drop(columns='rep'); Z.to_csv(os.path.join(E, 'rq4_comparison_cells.csv'))
+def show(t, cols, nd=3):
     g = Z.groupby(level=[0, 1])[cols]; print('\n=== ' + t); print(pd.concat({'median': g.median(), 'min': g.min(), 'max': g.max()}, axis=1).swaplevel(axis=1).sort_index(axis=1, level=0, sort_remaining=False)[cols].round(nd).to_string())
-zeig('1a Verhaeltnis berichtete Spalte / rekonstruierter Abschnitt (Zellen; Median, Min, Max ueber SF)', ['trig', 'addBatch', 'append_wall', 'dw_phys', 'dw_prephys', 'dw_app', 'mc_post', 'sum_app'])
-zeig('1b Absolutwerte (ms): data_write, metadata_commit, preWrite, physWrite, postWrite, append; |commit - postWrite|, |data_write - (pre+phys)|, append - data_write', ['dw_ms', 'mc_ms', 'preWrite', 'physWrite', 'postWrite', 'append', 'mc_minus_post', 'dw_minus_prephys', 'app_minus_dw'], 0)
-zeig('1c Anteile am Append: metadata_commit / Append, postWrite / Append; commit_overhead_ratio (Spalte) und ihr Verhaeltnis zu commit/(write+commit); Append / addBatch', ['mc_app', 'post_app', 'cor', 'cor_ratio', 'app_add'])
-print('\n=== 2a Zustand (SF 500): Steigung ms je 1000 Commits, Median der drei Laeufe; erste/letzte Klasse'); x = ST.groupby(['format', 'mopt', 'spalte'])[['a', 'b', 'r2', 'erste', 'letzte']].median(); x.to_csv(os.path.join(E, 'rq4_zustand_spalten.csv')); print(x.round(2).to_string())
-print('\n=== 2b Delta Zehnerzyklus: Position 9 gegen Positionen 1-8 (ms), Median ueber Zellen je MOPT'); x = ZY.groupby(['mopt', 'sf', 'spalte'])[['p9', 'sonst']].median().groupby(level=[0, 2]).median(); x.to_csv(os.path.join(E, 'rq4_zyklus_spalten.csv')); print(x.round(0).to_string())
-zeig('3 Durchsatz und CPU: processed_records_per_sec / (Datensaetze je Trigger-Sekunde); Werte in Datensaetzen/s: Spalte, je Append-Sekunde, je Write-Sekunde; input_records_per_sec und Verhaeltnis zu numInputRows je Trigger-Sekunde; io / (Roh-MiB je Trigger-s); records_per_cpu_second / (processed/80) und / (Datensaetze je CPU-s aller Tasks); CPU-Spalte / CPU Write-Stage und / CPU aller Tasks; numInputRows / Datensaetze', ['thr_trig', 'thr', 'thr_app', 'thr_phys', 'inp', 'inp_x', 'io_trig', 'rcpu80', 'rcpu_true', 'cpu_wr', 'cpu_all', 'nir'], 2)
-zeig('4 Selbst gemeldeter Aufwand: overhead_in_foreachBatch / (addBatch - Append), overhead_ms / (addBatch - Append); ms; net_addBatch / Append, ms', ['ovh_fb', 'ovh', 'ovh_fb_ms', 'nonapp_ms', 'net_app', 'net_ms'], 2)
-# 5 Fortschrittsmeldung mit und ohne Messung, SF 50
+show('1a ratio reported column / reconstructed interval (cells; median, min, max over SF)', ['trig', 'addBatch', 'append_wall', 'dw_phys', 'dw_prephys', 'dw_app', 'mc_post', 'sum_app'])
+show('1b absolute values (ms): data_write, metadata_commit, preWrite, physWrite, postWrite, append; |commit - postWrite|, |data_write - (pre+phys)|, append - data_write', ['dw_ms', 'mc_ms', 'preWrite', 'physWrite', 'postWrite', 'append', 'mc_minus_post', 'dw_minus_prephys', 'app_minus_dw'], 0)
+show('1c shares of the append: metadata_commit / append, postWrite / append; commit_overhead_ratio (column) and its ratio to commit/(write+commit); append / addBatch', ['mc_app', 'post_app', 'cor', 'cor_ratio', 'app_add'])
+print('\n=== 2a State (SF 500): slope ms per 1000 commits, median of the three runs; first/last bin'); x = ST.groupby(['format', 'mopt', 'column'])[['a', 'b', 'r2', 'first_bin', 'last_bin']].median(); x.to_csv(os.path.join(E, 'rq4_state_columns.csv')); print(x.round(2).to_string())
+print('\n=== 2b Delta Lake period of ten commits: position 9 against positions 1-8 (ms), median over cells per MOPT'); x = ZY.groupby(['mopt', 'sf', 'column'])[['p9', 'other']].median().groupby(level=[0, 2]).median(); x.to_csv(os.path.join(E, 'rq4_period_columns.csv')); print(x.round(0).to_string())
+show('3 throughput and CPU: processed_records_per_sec / (records per trigger second); values in records/s: column, per append second, per write second; input_records_per_sec and ratio to numInputRows per trigger second; io / (raw MiB per trigger s); records_per_cpu_second / (processed/80) and / (records per CPU s of all tasks); CPU column / CPU write stage and / CPU of all tasks; numInputRows / records', ['thr_trig', 'thr', 'thr_app', 'thr_phys', 'inp', 'inp_x', 'io_trig', 'rcpu80', 'rcpu_true', 'cpu_wr', 'cpu_all', 'nir'], 2)
+show('4 self-reported cost: overhead_in_foreachBatch / (addBatch - append), overhead_ms / (addBatch - append); ms; net_addBatch / append, ms', ['ovh_fb', 'ovh', 'ovh_fb_ms', 'nonapp_ms', 'net_app', 'net_ms'], 2)
+# 5 progress report with and without instrumentation, SF 50
 P = []
-for r in [r for r in L.laeufe() if r['sf'] == 50]:
-    j = pd.read_csv(os.path.join(E, 'jobklassen', r['kennung'] + '.csv.gz')); j = j[(j.batch > 0) & (j.rc > 0.6 * r['mopt'])]
-    e = pd.read_csv(os.path.join(E, 'batches_ohne' if r['messung'] == 'ohne' else 'batches_mit_eventloganker', r['kennung'] + '.csv')).rename(columns={'b': 'batch', 'rows': 'nir'}); d = j[['batch', 'rc']].merge(e[['batch', 'nir', 'trig', 'addBatch', 'append', 'physWrite']], on='batch')
-    P.append(dict(format=r['format'], mopt=r['mopt'], messung=r['messung'], rep=r['rep'], nir_rc=(d.nir / d.rc).median(), app_add=(d.append / d.addBatch).median(), add_minus_app=(d.addBatch - d.append).median(), proc_rps=(d.nir / d.trig * 1000).median(), rec_trig=(d.rc / d.trig * 1000).median(), rec_app=(d.rc / d.append * 1000).median(), rec_phys=(d.rc / d.physWrite * 1000).median()))
-P = pd.DataFrame(P).groupby(['format', 'mopt', 'messung']).median(numeric_only=True).drop(columns='rep'); P.to_csv(os.path.join(E, 'rq4_fortschrittsmeldung_sf50.csv'))
-print('\n=== 5 Fortschrittsmeldung von Spark, SF 50, mit/ohne Messung: numInputRows / Datensaetze; Append / addBatch; addBatch - Append (ms); numInputRows je Trigger-s (= processedRowsPerSecond); Datensaetze je Trigger-s, je Append-s, je Write-s'); print(P.round(3).to_string())
-# Abbildung 6: berichtete Spalten gegen rekonstruierte Abschnitte
+for r in [r for r in L.runs() if r['sf'] == 50]:
+    j = pd.read_csv(os.path.join(E, 'job_classes', r['run_key'] + '.csv.gz')); j = j[(j.batch > 0) & (j.rc > 0.6 * r['mopt'])]
+    e = pd.read_csv(os.path.join(E, 'batches_without' if r['run_type'] == 'reference' else 'batches_with_eventlog_anchors', r['run_key'] + '.csv')).rename(columns={'b': 'batch', 'rows': 'nir'}); d = j[['batch', 'rc']].merge(e[['batch', 'nir', 'trig', 'addBatch', 'append', 'physWrite']], on='batch')
+    P.append(dict(format=r['format'], mopt=r['mopt'], run_type=r['run_type'], rep=r['rep'], nir_rc=(d.nir / d.rc).median(), app_add=(d.append / d.addBatch).median(), add_minus_app=(d.addBatch - d.append).median(), proc_rps=(d.nir / d.trig * 1000).median(), rec_trig=(d.rc / d.trig * 1000).median(), rec_app=(d.rc / d.append * 1000).median(), rec_phys=(d.rc / d.physWrite * 1000).median()))
+P = pd.DataFrame(P).groupby(['format', 'mopt', 'run_type']).median(numeric_only=True).drop(columns='rep'); P.to_csv(os.path.join(E, 'rq4_progress_report_sf50.csv'))
+print('\n=== 5 Progress report of Spark, SF 50, with/without instrumentation: numInputRows / records; append / addBatch; addBatch - append (ms); numInputRows per trigger s (= processedRowsPerSecond); records per trigger s, per append s, per write s'); print(P.round(3).to_string())
+# figure: reported columns against reconstructed intervals
 g = Z.groupby(level=[0, 1]).median(); fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True); lab = {160000: '160k', 640000: '640k', 2560000: '2.56M'}
 for i, (f, t) in enumerate([('iceberg', 'Iceberg'), ('delta', 'Delta Lake')]):
     for jx, mo in enumerate([160000, 640000, 2560000]):
@@ -54,4 +54,4 @@ for i, (f, t) in enumerate([('iceberg', 'Iceberg'), ('delta', 'Delta Lake')]):
             ax[i].bar(x0, z[c], bottom=bot, width=0.34, color=col, edgecolor='black', linewidth=0.5, hatch=h, label=n if jx == 0 else None); bot += z[c]
         x1 = jx + 0.19; ax[i].bar(x1, z.dw_ms, width=0.34, color='#8c8c8c', edgecolor='black', linewidth=0.5, hatch='..', label='reported: data write' if jx == 0 else None); ax[i].bar(x1, z.mc_ms, bottom=z.dw_ms, width=0.34, color='#ffffff', edgecolor='black', linewidth=0.5, hatch='xx', label='reported: metadata commit' if jx == 0 else None)
     ax[i].set_xticks(range(3)); ax[i].set_xticklabels([lab[m] for m in lab]); ax[i].set_title(t, fontsize=10); ax[i].set_xlabel('records per micro-batch (MOPT)', fontsize=9); ax[i].tick_params(labelsize=8); ax[i].grid(axis='y', linewidth=0.3)
-ax[0].set_ylabel('time (ms)', fontsize=9); ax[0].legend(fontsize=7, frameon=False, loc='upper left'); fig.tight_layout(); fig.savefig(os.path.join(AB, 'rq4_berichtet_rekonstruiert.png'), dpi=300); plt.close(fig)
+ax[0].set_ylabel('time (ms)', fontsize=9); ax[0].legend(fontsize=7, frameon=False, loc='upper left'); fig.tight_layout(); fig.savefig(os.path.join(AB, 'rq4_reported_reconstructed.png'), dpi=300); plt.close(fig)

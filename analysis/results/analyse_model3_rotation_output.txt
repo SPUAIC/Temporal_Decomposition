@@ -1,0 +1,24 @@
+delta: slope per run (ms per 1000 commits) {1: np.float64(144.47), 2: np.float64(144.27), 3: np.float64(138.63)} | from all three: s 144.27, T0 1419.9
+iceberg: slope per run (ms per 1000 commits) {1: np.float64(8.86), 2: np.float64(10.06), 3: np.float64(9.85)} | from all three: s 9.85, T0 526.3
+
+Reference runs SF 500 / 160k: relative deviation of the bin medians (100 commits) from T0 + s*c, in %
+calc rotation: s from the two other runs; all_three: s from all three runs (as analyse_model3_bins.py)
+ format      calc  rep      s      T0  n_bins  median  median_abs  max_abs  within_2  within_5  first_bin  last_bin
+  delta  rotation    1 141.45 1421.21      90    0.83        1.08     7.30     85.56     97.78       7.30      1.89
+  delta all_three    1 144.27 1419.94      90    0.31        0.87     7.38     91.11     98.89       7.38      0.99
+  delta  rotation    2 141.55 1421.16      90    0.07        0.82     3.35     93.33    100.00       3.34     -0.97
+  delta all_three    2 144.27 1419.94      90   -0.36        0.77     3.73     91.11    100.00       3.42     -1.81
+  delta  rotation    3 144.37 1419.89      90   -0.74        0.91     4.79     96.67    100.00       4.79     -1.84
+  delta all_three    3 144.27 1419.94      90   -0.72        0.90     4.79     96.67    100.00       4.79     -1.81
+iceberg  rotation    1   9.95  526.27      90    1.29        1.48    13.33     60.00     97.78      13.33      0.75
+iceberg all_three    1   9.85  526.32      90    1.37        1.55    13.32     60.00     97.78      13.32      0.90
+iceberg  rotation    2   9.36  526.56      90    0.89        1.07     9.67     71.11     96.67       9.67      0.85
+iceberg all_three    2   9.85  526.32      90    0.61        0.86     9.72     75.56     97.78       9.72      0.17
+iceberg  rotation    3   9.46  526.51      90    1.65        1.83    11.30     56.67     86.67       6.36      0.95
+iceberg all_three    3   9.85  526.32      90    1.51        1.72    10.92     57.78     88.89       6.39      0.41
+
+Ranges over the three runs:
+  delta   all_three | median of the absolute value 0.77 to 0.90 % | bins within 2 %: 91 to 97 % | within 5 %: 99 to 100 % | first bin +3.4 to +7.4 % | signed median -0.72 to +0.31 %
+  delta   rotation  | median of the absolute value 0.82 to 1.08 % | bins within 2 %: 86 to 97 % | within 5 %: 98 to 100 % | first bin +3.3 to +7.3 % | signed median -0.74 to +0.83 %
+  iceberg all_three | median of the absolute value 0.86 to 1.72 % | bins within 2 %: 58 to 76 % | within 5 %: 89 to 98 % | first bin +6.4 to +13.3 % | signed median +0.61 to +1.51 %
+  iceberg rotation  | median of the absolute value 1.07 to 1.83 % | bins within 2 %: 57 to 71 % | within 5 %: 87 to 98 % | first bin +6.4 to +13.3 % | signed median +0.89 to +1.65 %

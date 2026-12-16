@@ -1,0 +1,74 @@
+=== Micro-batches excluded by the rule of relation (3) per Iceberg run (drop_over_20: merges with a drop of the manifest count by more than 20, instrumented runs only)
+    run_type  sf    mopt  rep    n  excluded  share_pct  excess_median_ms  drop_over_20
+instrumented  50  160000    1  899         9       1.00             725.0           9.0
+instrumented  50  160000    2  899         9       1.00             756.0           9.0
+instrumented  50  160000    3  899         9       1.00             849.0           9.0
+instrumented  50  640000    1  224         2       0.89             612.5           2.0
+instrumented  50  640000    2  224         2       0.89             682.0           2.0
+instrumented  50  640000    3  224         2       0.89             620.5           2.0
+instrumented  50 2560000    1   55         0       0.00               NaN           NaN
+instrumented  50 2560000    2   55         0       0.00               NaN           NaN
+instrumented  50 2560000    3   55         0       0.00               NaN           NaN
+instrumented 100  160000    1 1799        18       1.00            1041.5          18.0
+instrumented 100  160000    2 1799        18       1.00            1093.5          18.0
+instrumented 100  160000    3 1799       162       9.01            3289.5          18.0
+instrumented 100  640000    1  449        71      15.81            2415.0           4.0
+instrumented 100  640000    2  449         4       0.89             653.5           4.0
+instrumented 100  640000    3  449        42       9.35            3025.0           4.0
+instrumented 100 2560000    1  111        48      43.24            3705.5           1.0
+instrumented 100 2560000    2  111         1       0.90             540.0           1.0
+instrumented 100 2560000    3  111         1       0.90             587.0           1.0
+instrumented 200  160000    1 3599        69       1.92            1855.0          38.0
+instrumented 200  160000    2 3599       163       4.53            1955.0          37.0
+instrumented 200  160000    3 3599        55       1.53            1757.0          38.0
+instrumented 200  640000    1  899         9       1.00             781.0           9.0
+instrumented 200  640000    2  899         9       1.00             792.0           9.0
+instrumented 200  640000    3  899         9       1.00             734.0           9.0
+instrumented 200 2560000    1  224         2       0.89             638.5           2.0
+instrumented 200 2560000    2  224         2       0.89             585.0           2.0
+instrumented 200 2560000    3  224         2       0.89             599.5           2.0
+instrumented 500  160000    1 8999       175       1.94            1742.0          95.0
+instrumented 500  160000    2 8999       474       5.27            1893.0          95.0
+instrumented 500  160000    3 8999       680       7.56            1924.0          95.0
+instrumented 500  640000    1 2249       315      14.01            2574.0          22.0
+instrumented 500  640000    2 2249       184       8.18            1843.5          22.0
+instrumented 500  640000    3 2249       198       8.80            2058.5          22.0
+instrumented 500 2560000    1  561         5       0.89             706.0           5.0
+instrumented 500 2560000    2  561         5       0.89             716.0           5.0
+instrumented 500 2560000    3  561         5       0.89             680.0           5.0
+   reference  50  160000    1  899       120      13.35            1684.0           NaN
+   reference  50  160000    2  899       179      19.91            2129.0           NaN
+   reference  50  160000    3  899        55       6.12             897.0           NaN
+   reference  50  640000    1  224        13       5.80             953.0           NaN
+   reference  50  640000    2  224        24      10.71            1241.5           NaN
+   reference  50  640000    3  224        57      25.45            1875.0           NaN
+   reference  50 2560000    1   55         6      10.91            1190.5           NaN
+   reference  50 2560000    2   55         0       0.00               NaN           NaN
+   reference  50 2560000    3   55         0       0.00               NaN           NaN
+   reference 500  160000    1 8999       121       1.34            1652.0           NaN
+   reference 500  160000    2 8999       121       1.34            1638.0           NaN
+   reference 500  160000    3 8999       176       1.96            1622.5           NaN
+
+=== Range of the shares per cell (percent of the evaluated micro-batches of a run)
+                             n  excluded_min  excluded_max  share_min  share_max
+run_type     sf  mopt                                                           
+instrumented 50  160000    899             9             9       1.00       1.00
+                 640000    224             2             2       0.89       0.89
+                 2560000    55             0             0       0.00       0.00
+             100 160000   1799            18           162       1.00       9.01
+                 640000    449             4            71       0.89      15.81
+                 2560000   111             1            48       0.90      43.24
+             200 160000   3599            55           163       1.53       4.53
+                 640000    899             9             9       1.00       1.00
+                 2560000   224             2             2       0.89       0.89
+             500 160000   8999           175           680       1.94       7.56
+                 640000   2249           184           315       8.18      14.01
+                 2560000   561             5             5       0.89       0.89
+reference    50  160000    899            55           179       6.12      19.91
+                 640000    224            13            57       5.80      25.45
+                 2560000    55             0             6       0.00      10.91
+             500 160000   8999           121           176       1.34       1.96
+
+Reference runs SF 500 / 160k: 1.3 to 2.0 % | merges 121 per run (analyse_merges_output.txt): 1.34 % of 8999
+Reference runs SF 50 / 160k and 640k: 5.8 to 25.4 % | merges 9 of 899 and 2 of 224: 1.00 and 0.89 %
+Instrumented runs (36): 0.0 to 43.2 %, median 1.00 % | at SF 500: 0.9 to 14.0 %

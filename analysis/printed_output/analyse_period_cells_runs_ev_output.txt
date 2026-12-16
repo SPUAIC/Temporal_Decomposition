@@ -1,0 +1,44 @@
+runs 36 | Micro-Batches 60198 | control pooled against rq2_period_cells_ev.csv, largest deviation: 0.0
+
+=== Table 7: median over the SF of the cell values (range over the SF); columns positions 1 to 8 | position 9 | (position 0, text only)
+  160k   TpreWrite   1,030 (845–1,524) | 1,042 (837–1,528) | (1,191 (981–1,684))
+  160k   TpostWrite  213 (206–219) | 2,261 (1,696–3,774) | (234 (225–241))
+  160k   Tappend     1,944 (1,548–2,507) | 3,984 (3,061–6,055) | (2,100 (1,704–2,681))
+  640k   TpreWrite   840 (779–986) | 844 (787–1,000) | (983 (908–1,133))
+  640k   TpostWrite  227 (221–232) | 1,778 (1,583–2,210) | (246 (241–252))
+  640k   Tappend     2,600 (2,480–2,741) | 4,200 (3,795–4,757) | (2,744 (2,610–2,910))
+  2.56M  TpreWrite   794 (740–832) | 777 (727–833) | (943 (926–965))
+  2.56M  TpostWrite  242 (233–253) | 1,663 (1,535–2,465) | (264 (251–311))
+  2.56M  Tappend     5,151 (4,960–6,054) | 6,638 (6,315–9,680) | (5,293 (5,107–6,104))
+
+=== 4.3.2, sentences on position 9 (cell values)
+  TpostWrite position 9: 1.5 to 3.8 s | positions 1-8: 0.21 to 0.25 s
+  Tappend position 9 / positions 1-8 at 160000: 1.98 to 2.42 (unrounded 1.977 to 2.415)
+  Tappend position 9 / positions 1-8 at 640000: 1.53 to 1.74 (unrounded 1.530 to 1.736)
+  Tappend position 9 / positions 1-8 at 2560000: 1.27 to 1.60 (unrounded 1.273 to 1.599)
+
+=== Position 0 minus positions 1-8 (cell values, ms)
+             preWrite  postWrite  append
+mopt    sf                              
+160000  50      136.0       18.0   156.0
+        100     179.0       19.0   148.0
+        200     142.0       22.0   164.0
+        500     160.0       23.0   174.0
+640000  50      128.5       19.5   129.5
+        100     137.0       19.5   116.5
+        200     148.0       18.0   171.0
+        500     147.0       21.0   169.0
+2560000 50      206.0       23.0   147.0
+        100     141.0       58.0    50.0
+        200     136.5       22.5   131.0
+        500     133.0       18.0   154.5
+  TpreWrite 129 to 206 | TpostWrite 18 to 58 | Tappend 50 to 174
+
+=== Table of the state queries (median of the run medians from state_queries_window_runs.csv), rounded half up
+  1-50       cells 12 | Iceberg 335–385        | Delta Lake 264–284 (one cell 326)
+  150-220    cells 10 | Iceberg 345–358        | Delta Lake 254–281
+  800-899    cells  6 | Iceberg 505–518        | Delta Lake 313–346
+  1700-1799  cells  4 | Iceberg 670–715        | Delta Lake 402–444
+  3400-3599  cells  2 | Iceberg 1,050–1,051    | Delta Lake 592–602
+  8500-8999  cells  1 | Iceberg 1,806          | Delta Lake 1,027
+  largest range from 150 commits: 10.6 % | first window: Iceberg 15.1 %, Delta Lake without the exception 7.6 %
